@@ -164,8 +164,14 @@ function seoHeadDefaults(head: string, html: string, pathname: string, siteOrigi
   const description = (metaContent(head, 'name', 'description') ?? '').trim() || siteMeta.summary.trim();
   const origin = (siteOrigin || import.meta.env.VITE_PUBLIC_URL || '').replace(/\/$/, '');
   const pageUrl = /^https?:\/\//.test(origin) ? `${origin}${pathname}` : '';
-  const ogImage = metaContent(head, 'property', 'og:image')?.trim() ?? '';
-  const twitterImage = metaContent(head, 'name', 'twitter:image')?.trim() ?? '';
+  const absolutize = (value: string): string => {
+    if (!value) return value;
+    if (/^https?:\/\//i.test(value)) return value;
+    if (value.startsWith('/') && /^https?:\/\//i.test(origin)) return `${origin}${value}`;
+    return value;
+  };
+  const ogImage = absolutize(metaContent(head, 'property', 'og:image')?.trim() ?? '');
+  const twitterImage = absolutize(metaContent(head, 'name', 'twitter:image')?.trim() ?? '');
 
   const tags: string[] = [];
   const add = (attr: 'name' | 'property', key: string, value: string): void => {
@@ -179,7 +185,7 @@ function seoHeadDefaults(head: string, html: string, pathname: string, siteOrigi
   add('property', 'og:description', description);
   add('property', 'og:type', 'website');
   add('property', 'og:url', pageUrl);
-  const image = ogImage || twitterImage || (socialPreviewImage ?? '');
+  const image = absolutize(ogImage || twitterImage || (socialPreviewImage ?? ''));
   add('property', 'og:image', image);
   add('name', 'twitter:image', image);
   add('name', 'twitter:card', image ? 'summary_large_image' : 'summary');

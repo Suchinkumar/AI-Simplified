@@ -3,8 +3,8 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
 import { MessageSquare, Youtube, Instagram, Send, CheckCircle, Sparkles } from 'lucide-react';
 import { contact } from 'virtual:content';
-
-const SITE_URL = 'https://aisimplified.ai';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -14,6 +14,8 @@ const PLATFORM_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default function ContactPage() {
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -89,12 +91,12 @@ export default function ContactPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    '@id': `${SITE_URL}/contact#webpage`,
+    '@id': `${siteUrl}/contact#webpage`,
     name: 'Contact — AI Simplified',
-    url: `${SITE_URL}/contact`,
+    url: `${siteUrl}/contact`,
     description: contact.hero.description,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
   };
 
   return (
@@ -105,12 +107,14 @@ export default function ContactPage() {
         <meta property="og:title" content="Contact — AI Simplified" />
         <meta property="og:description" content={contact.hero.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/contact`} />
-        <meta property="og:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta property="og:url" content={`${siteUrl}/contact`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact — AI Simplified" />
         <meta name="twitter:description" content={contact.hero.description} />
-        <meta name="twitter:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 

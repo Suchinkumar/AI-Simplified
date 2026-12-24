@@ -7,8 +7,8 @@ import {
   Search, ArrowUpRight, TrendingUp, Mail, ChevronRight,
 } from 'lucide-react';
 import { explore } from 'virtual:content';
-
-const SITE_URL = 'https://aisimplified.ai';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
 // Map icon string → Lucide component
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
@@ -39,6 +39,8 @@ const TAG_COLORS: Record<string, string> = {
 };
 
 export default function ExplorePage() {
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [email, setEmail] = useState('');
@@ -63,12 +65,12 @@ export default function ExplorePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    '@id': `${SITE_URL}/explore#webpage`,
+    '@id': `${siteUrl}/explore#webpage`,
     name: 'Explore AI Topics — AI Simplified',
-    url: `${SITE_URL}/explore`,
+    url: `${siteUrl}/explore`,
     description: explore.hero.description,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
   };
 
   return (
@@ -79,12 +81,14 @@ export default function ExplorePage() {
         <meta property="og:title" content="Explore AI Topics — AI Simplified" />
         <meta property="og:description" content={explore.hero.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/explore`} />
-        <meta property="og:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta property="og:url" content={`${siteUrl}/explore`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Explore AI Topics — AI Simplified" />
         <meta name="twitter:description" content={explore.hero.description} />
-        <meta name="twitter:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 

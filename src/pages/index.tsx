@@ -7,6 +7,8 @@ import {
   MessageSquare, Wand2, BarChart3, Users, Lock
 } from 'lucide-react';
 import { home } from 'virtual:content';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
 
 function CustomCursor() {
@@ -303,6 +305,8 @@ function AIPlayground() {
 
 export default function HomePage() {
   const { channel } = useYouTubeChannel();
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [featuredVideos, setFeaturedVideos] = useState<Array<{
     id: string;
     title: string;
@@ -369,9 +373,11 @@ export default function HomePage() {
         <meta property="og:title" content="AI Simplified — Understand AI. Unlock Your Potential." />
         <meta property="og:description" content="Making AI Simple. Making Possibilities Infinite. Your complete AI learning experience." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
       </Helmet>
 
       <div className="hidden md:block">

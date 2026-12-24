@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { Youtube, Twitter, Linkedin, Instagram, ArrowRight, Sparkles, BookOpen, Heart, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import { about } from 'virtual:content';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
 
 function FadeUp({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -37,6 +39,8 @@ const missionIcons = [Sparkles, BookOpen, Heart];
 
 export default function AboutPage() {
   const { channel } = useYouTubeChannel();
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
 
   return (
     <>
@@ -46,9 +50,11 @@ export default function AboutPage() {
         <meta property="og:title" content="About Succhu — AI Simplified" />
         <meta property="og:description" content="Meet Succhu, the creator of AI Simplified. Making AI accessible to everyone." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
       </Helmet>
 
       {/* Hero */}
