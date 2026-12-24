@@ -1,0 +1,208 @@
+{
+  "hero": {
+    "eyebrow": "Explore AI",
+    "heading1": "Your AI",
+    "heading2": "Knowledge Hub",
+    "description": "Dive into every corner of artificial intelligence. From beginner-friendly explainers to advanced deep dives — find the topics that matter to you."
+  },
+  "trending": {
+    "eyebrow": "Trending Now",
+    "heading": "Hot Topics This Week",
+    "items": [
+      {
+        "id": "t1",
+        "label": "ChatGPT Prompting"
+      },
+      {
+        "id": "t2",
+        "label": "AI Agents"
+      },
+      {
+        "id": "t3",
+        "label": "n8n Automation"
+      },
+      {
+        "id": "t4",
+        "label": "Midjourney v7"
+      },
+      {
+        "id": "t5",
+        "label": "Cursor AI"
+      },
+      {
+        "id": "t6",
+        "label": "Claude 4"
+      },
+      {
+        "id": "t7",
+        "label": "AI Workflows"
+      },
+      {
+        "id": "t8",
+        "label": "LLM Fine-tuning"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "cat-all",
+      "label": "All Topics",
+      "value": "all"
+    },
+    {
+      "id": "cat-tools",
+      "label": "AI Tools",
+      "value": "tools"
+    },
+    {
+      "id": "cat-prompting",
+      "label": "Prompt Engineering",
+      "value": "prompting"
+    },
+    {
+      "id": "cat-genai",
+      "label": "Generative AI",
+      "value": "genai"
+    },
+    {
+      "id": "cat-productivity",
+      "label": "Productivity",
+      "value": "productivity"
+    },
+    {
+      "id": "cat-careers",
+      "label": "AI Careers",
+      "value": "careers"
+    }
+  ],
+  "topics": [
+    {
+      "id": "tp1",
+      "category": "tools",
+      "title": "ChatGPT Mastery",
+      "description": "Go beyond the basics. Learn advanced ChatGPT techniques, custom GPTs, and real-world workflows that save hours every week.",
+      "level": "Beginner",
+      "tag": "Most Popular",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=ChatGPT",
+      "icon": "bot"
+    },
+    {
+      "id": "tp2",
+      "category": "prompting",
+      "title": "Prompt Engineering",
+      "description": "Master the art of talking to AI. Chain-of-thought, few-shot prompting, role prompting — the techniques that unlock 10x better results.",
+      "level": "Intermediate",
+      "tag": "Trending",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=prompt+engineering",
+      "icon": "terminal"
+    },
+    {
+      "id": "tp3",
+      "category": "genai",
+      "title": "Generative AI Explained",
+      "description": "Understand how LLMs, diffusion models, and multimodal AI actually work — without the PhD. Clear, visual, and practical.",
+      "level": "Beginner",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=generative+AI",
+      "icon": "sparkles"
+    },
+    {
+      "id": "tp4",
+      "category": "tools",
+      "title": "AI Image Generation",
+      "description": "Midjourney, DALL·E, Stable Diffusion — learn to create stunning visuals with AI. Style guides, prompt formulas, and creative workflows.",
+      "level": "Beginner",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=AI+image+generation",
+      "icon": "image"
+    },
+    {
+      "id": "tp5",
+      "category": "productivity",
+      "title": "AI Productivity Stack",
+      "description": "Build a personal AI system that handles emails, research, writing, and scheduling. The tools and workflows top creators use daily.",
+      "level": "Intermediate",
+      "tag": "Trending",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=AI+productivity",
+      "icon": "zap"
+    },
+    {
+      "id": "tp6",
+      "category": "careers",
+      "title": "AI Career Roadmap",
+      "description": "Whether you're switching careers or future-proofing your current role — here's exactly what skills to learn and how to position yourself.",
+      "level": "Beginner",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=AI+career",
+      "icon": "briefcase"
+    },
+    {
+      "id": "tp7",
+      "category": "tools",
+      "title": "AI Automation with n8n",
+      "description": "Connect apps, automate workflows, and build AI agents without code. n8n is the most powerful free automation tool you're not using yet.",
+      "level": "Intermediate",
+      "tag": "New",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=n8n+automation",
+      "icon": "workflow"
+    },
+    {
+      "id": "tp8",
+      "category": "genai",
+      "title": "Large Language Models",
+      "description": "How do GPT-4, Claude, and Gemini actually think? Demystify transformers, attention mechanisms, and why LLMs hallucinate.",
+      "level": "Advanced",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=large+language+models",
+      "icon": "brain"
+    },
+    {
+      "id": "tp9",
+      "category": "productivity",
+      "title": "AI Writing Assistant",
+      "description": "From blog posts to business emails — learn to use AI as a writing partner that amplifies your voice instead of replacing it.",
+      "level": "Beginner",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=AI+writing",
+      "icon": "pen"
+    },
+    {
+      "id": "tp10",
+      "category": "careers",
+      "title": "Freelancing with AI",
+      "description": "Turn your AI skills into income. The services clients are paying for right now, how to price them, and where to find your first customers.",
+      "level": "Intermediate",
+      "tag": "New",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=freelancing+AI",
+      "icon": "dollar"
+    },
+    {
+      "id": "tp11",
+      "category": "prompting",
+      "title": "System Prompts & Custom GPTs",
+      "description": "Build your own AI assistants with custom instructions. Learn to write system prompts that make GPT behave exactly how you need.",
+      "level": "Intermediate",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=system+prompts+custom+GPT",
+      "icon": "settings"
+    },
+    {
+      "id": "tp12",
+      "category": "genai",
+      "title": "AI Video & Audio Tools",
+      "description": "Sora, ElevenLabs, HeyGen — the new wave of generative media tools and how creators are using them to produce content at scale.",
+      "level": "Beginner",
+      "tag": "",
+      "youtubeUrl": "https://www.youtube.com/@AI_Simplified67/search?query=AI+video+audio+tools",
+      "icon": "video"
+    }
+  ],
+  "newsletter": {
+    "eyebrow": "Stay Ahead",
+    "heading": "New Topics Drop Every Week",
+    "description": "Get notified when new AI topics, tutorials, and deep dives go live. No spam — just signal.",
+    "placeholder": "Enter your email",
+    "cta": "Notify Me",
+    "disclaimer": "Free forever. Unsubscribe anytime."
+  }
+}

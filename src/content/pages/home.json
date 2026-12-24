@@ -1,0 +1,148 @@
+{
+  "hero": {
+    "badge": "AI Education Platform",
+    "headline1": "Understand AI.",
+    "headline2": "Unlock Your",
+    "headline3": "Potential.",
+    "description": "AI Simplified makes artificial intelligence simple, practical, and accessible — for beginners, professionals, and everyone in between. No jargon. Just clarity.",
+    "ctaPrimary": "Explore AI Simplified",
+    "ctaSecondary": "Watch on YouTube",
+    "stat1Number": "10K+",
+    "stat1Label": "Learners",
+    "stat2Number": "50+",
+    "stat2Label": "AI Topics",
+    "stat3Number": "100%",
+    "stat3Label": "Free"
+  },
+  "about": {
+    "eyebrow": "Meet the Creator",
+    "heading": "Hey, I'm Succhu 👋",
+    "bio1": "I started AI Simplified with one mission: make artificial intelligence accessible to everyone — not just engineers and researchers.",
+    "bio2": "Whether you're a student, a professional, or just someone curious about the future, I break down complex AI concepts into clear, practical knowledge you can actually use.",
+    "bio3": "No PhD required. No jargon. Just AI, simplified.",
+    "ctaYoutube": "Subscribe on YouTube",
+    "stat1Number": "10,000+",
+    "stat1Label": "Learners worldwide",
+    "stat2Number": "50+",
+    "stat2Label": "AI topics covered",
+    "stat3Number": "100%",
+    "stat3Label": "Free to access",
+    "stat4Number": "2025",
+    "stat4Label": "Year AI Simplified launched"
+  },
+  "explore": {
+    "eyebrow": "What You'll Learn",
+    "heading1": "Explore",
+    "heading2": "AI Topics",
+    "description": "From beginner fundamentals to advanced techniques — everything you need to thrive in the age of AI.",
+    "topics": [
+      {
+        "id": "t1",
+        "title": "AI Tools",
+        "desc": "Master ChatGPT, Midjourney, Copilot & more"
+      },
+      {
+        "id": "t2",
+        "title": "Prompt Engineering",
+        "desc": "Craft prompts that get extraordinary results"
+      },
+      {
+        "id": "t3",
+        "title": "Generative AI",
+        "desc": "Create images, videos, music & code with AI"
+      },
+      {
+        "id": "t4",
+        "title": "AI for Productivity",
+        "desc": "Automate tasks and 10x your output"
+      },
+      {
+        "id": "t5",
+        "title": "AI Careers",
+        "desc": "Navigate the AI job market and future-proof your skills"
+      },
+      {
+        "id": "t6",
+        "title": "AI Fundamentals",
+        "desc": "Understand how AI actually works under the hood"
+      }
+    ]
+  },
+  "playground": {
+    "eyebrow": "Interactive Demo",
+    "heading1": "See AI",
+    "heading2": "in Action",
+    "description": "Click a prompt to see how AI responds. This is just a taste of what you'll learn to do."
+  },
+  "promptOfDay": {
+    "eyebrow": "Prompt of the Day",
+    "heading": "Try this with any AI tool",
+    "prompt": "\"You are an expert AI educator. Explain [TOPIC] in simple terms that a complete beginner can understand. Use an analogy, give 3 key points, and end with one practical action they can take today.\"",
+    "ctaCopy": "Copy Prompt",
+    "ctaCopied": "Copied!",
+    "ctaTry": "Try this prompt →"
+  },
+  "videos": {
+    "eyebrow": "YouTube",
+    "heading1": "Featured",
+    "heading2": "Videos",
+    "ctaWatchAll": "Watch All Videos",
+    "video1Title": "Getting Started with ChatGPT: Complete Beginner's Guide",
+    "video1Views": "24K views",
+    "video2Title": "Top 10 AI Tools That Will Change How You Work in 2025",
+    "video2Views": "18K views",
+    "video3Title": "Prompt Engineering Masterclass: From Zero to Pro",
+    "video3Views": "31K views"
+  },
+  "knowledge": {
+    "eyebrow": "Quick Knowledge",
+    "heading1": "AI Concepts,",
+    "heading2": "Simplified",
+    "description": "Hover to reveal plain-language explanations of key AI concepts.",
+    "cards": [
+      {
+        "id": "k1",
+        "title": "What is a Large Language Model?",
+        "explanation": "An LLM is a massive AI trained on billions of text examples. It learns patterns in language so well that it can predict and generate human-like text — like autocomplete, but extraordinarily powerful."
+      },
+      {
+        "id": "k2",
+        "title": "How does Prompt Engineering work?",
+        "explanation": "Prompt engineering is the art of giving AI clear, specific instructions. The better your prompt, the better the output — it's like learning to communicate with a very literal but brilliant assistant."
+      },
+      {
+        "id": "k3",
+        "title": "What is RAG?",
+        "explanation": "Retrieval-Augmented Generation lets AI search a knowledge base before answering. Instead of relying only on training data, it fetches relevant documents first — making answers more accurate and up-to-date."
+      },
+      {
+        "id": "k4",
+        "title": "What are AI Agents?",
+        "explanation": "AI agents are autonomous systems that can plan, use tools, and take actions to complete goals. Think of them as AI that doesn't just answer questions — it actually does things on your behalf."
+      }
+    ]
+  },
+  "courses": {
+    "eyebrow": "Coming Soon",
+    "heading1": "Your AI",
+    "heading2": "Learning Hub",
+    "description": "A full learning dashboard with structured courses, progress tracking, and AI challenges. Coming soon.",
+    "ctaWaitlist": "Join the Waitlist",
+    "dashboardLabel": "Coming Soon — Your AI Learning Hub"
+  },
+  "resources": {
+    "eyebrow": "Resources",
+    "heading1": "AI Tools &",
+    "heading2": "Resources",
+    "description": "Curated tools and resources to accelerate your AI journey."
+  },
+  "contact": {
+    "eyebrow": "Get in Touch",
+    "heading1": "Let's Build the",
+    "heading2": "AI Future",
+    "heading3": "Together",
+    "description": "Collaborations, partnerships, sponsorships, or just want to say hello — I'd love to hear from you.",
+    "ctaYoutube": "Visit YouTube Channel",
+    "ctaCollaborate": "Collaborate with Succhu"
+  }
+}

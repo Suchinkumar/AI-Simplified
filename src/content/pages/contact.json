@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "eyebrow": "Get In Touch",
+    "heading1": "Let's",
+    "heading2": "Collaborate",
+    "description": "Whether you want to collaborate on a project, sponsor a video, or just say hi — I'd love to hear from you."
+  },
+  "reasons": [
+    {
+      "id": "cr1",
+      "title": "Brand Collaborations",
+      "description": "Sponsorships, integrations, and product features for AI-focused brands."
+    },
+    {
+      "id": "cr2",
+      "title": "Course & Content",
+      "description": "Guest appearances, co-created content, and educational partnerships."
+    },
+    {
+      "id": "cr3",
+      "title": "Speaking & Events",
+      "description": "Keynotes, workshops, and panel discussions on AI and the creator economy."
+    },
+    {
+      "id": "cr4",
+      "title": "General Enquiries",
+      "description": "Questions, feedback, or just want to connect? My inbox is open."
+    }
+  ],
+  "form": {
+    "heading": "Send a Message",
+    "description": "Fill in the form and I'll get back to you within 48 hours.",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "Your email",
+    "topicLabel": "What's this about?",
+    "topics": [
+      {
+        "id": "ft1",
+        "value": "Brand Collaboration",
+        "label": "Brand Collaboration"
+      },
+      {
+        "id": "ft2",
+        "value": "Course & Content Partnership",
+        "label": "Course & Content Partnership"
+      },
+      {
+        "id": "ft3",
+        "value": "Speaking & Events",
+        "label": "Speaking & Events"
+      },
+      {
+        "id": "ft4",
+        "value": "General Enquiry",
+        "label": "General Enquiry"
+      }
+    ],
+    "messagePlaceholder": "Tell me more about what you have in mind...",
+    "cta": "Send Message",
+    "sending": "Sending...",
+    "successHeading": "Message sent!",
+    "successBody": "Thanks for reaching out. I'll get back to you within 48 hours.",
+    "errorFallback": "Something went wrong. Please try again."
+  },
+  "social": {
+    "heading": "Find Me Online",
+    "links": [
+      {
+        "id": "sl1",
+        "platform": "YouTube",
+        "handle": "@AI_Simplified67",
+        "url": "https://www.youtube.com/@AI_Simplified67"
+      },
+      {
+        "id": "sl2",
+        "platform": "Instagram",
+        "handle": "@aisimplifiedworld",
+        "url": "https://www.instagram.com/aisimplifiedworld"
+      }
+    ]
+  }
+}

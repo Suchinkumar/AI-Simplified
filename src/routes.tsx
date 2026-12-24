@@ -1,0 +1,62 @@
+import { RouteObject } from 'react-router';
+import 'react';
+import HomePage from './pages/index';
+import VideosPage from './pages/videos';
+import AboutPage from './pages/about';
+import LoginPage from './pages/login';
+import ExplorePage from './pages/explore';
+import ResourcesPage from './pages/resources';
+import CoursesPage from './pages/courses';
+import ContactPage from './pages/contact';
+// Eager import so renderToString doesn't hit a Suspense boundary on 404 routes
+// and abort to client rendering. The prod 404 page is tiny; the dev-tools
+// variant stays lazy because it pulls in dev-only code we don't want in
+// production bundles.
+import ProdNotFoundPage from './pages/_404';
+
+const NotFoundPage = /* Airo standalone 404 */ ProdNotFoundPage;
+
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    element: <HomePage />,
+  },
+  {
+    path: '/videos',
+    element: <VideosPage />,
+  },
+  {
+    path: '/about',
+    element: <AboutPage />,
+  },
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/explore',
+    element: <ExplorePage />,
+  },
+  {
+    path: '/resources',
+    element: <ResourcesPage />,
+  },
+  {
+    path: '/courses',
+    element: <CoursesPage />,
+  },
+  {
+    path: '/contact',
+    element: <ContactPage />,
+  },
+  {
+    id: 'airo-not-found',
+    path: '*',
+    element: <NotFoundPage />,
+  },
+];
+
+// Types for type-safe navigation
+export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/courses' | '/contact';
+
+export type Params = Record<string, string | undefined>;

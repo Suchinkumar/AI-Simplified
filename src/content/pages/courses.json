@@ -1,0 +1,144 @@
+{
+  "hero": {
+    "eyebrow": "Courses",
+    "heading1": "Level Up Your",
+    "heading2": "AI Skills",
+    "description": "Structured, project-based courses that take you from zero to confident with AI — at your own pace."
+  },
+  "stats": [
+    {
+      "id": "s1",
+      "value": "10+",
+      "label": "Courses Planned"
+    },
+    {
+      "id": "s2",
+      "value": "5K+",
+      "label": "Students Waitlisted"
+    },
+    {
+      "id": "s3",
+      "value": "Free",
+      "label": "First Course"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c1",
+      "title": "ChatGPT Masterclass",
+      "subtitle": "From Beginner to Power User",
+      "description": "The complete guide to ChatGPT — custom GPTs, advanced prompting, real-world workflows, and automation. Everything you need to 10x your productivity.",
+      "level": "Beginner",
+      "lessons": 24,
+      "duration": "6 hours",
+      "topics": [
+        "Prompt Engineering",
+        "Custom GPTs",
+        "Automation",
+        "Workflows"
+      ],
+      "status": "coming_soon",
+      "featured": true,
+      "badge": "Most Requested"
+    },
+    {
+      "id": "c2",
+      "title": "AI Automation with n8n",
+      "subtitle": "Build Powerful Workflows Without Code",
+      "description": "Connect apps, automate repetitive tasks, and build AI agents using n8n. Real projects you can deploy immediately.",
+      "level": "Intermediate",
+      "lessons": 18,
+      "duration": "5 hours",
+      "topics": [
+        "n8n",
+        "AI Agents",
+        "Webhooks",
+        "APIs"
+      ],
+      "status": "coming_soon",
+      "featured": false,
+      "badge": "Trending"
+    },
+    {
+      "id": "c3",
+      "title": "Prompt Engineering Pro",
+      "subtitle": "Master the Language of AI",
+      "description": "Chain-of-thought, few-shot, role prompting, and advanced techniques that unlock dramatically better results from any AI model.",
+      "level": "Intermediate",
+      "lessons": 15,
+      "duration": "4 hours",
+      "topics": [
+        "Chain-of-Thought",
+        "Few-Shot",
+        "Role Prompting",
+        "Claude",
+        "GPT-4"
+      ],
+      "status": "coming_soon",
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "id": "c4",
+      "title": "AI Image Generation",
+      "subtitle": "Create Stunning Visuals with AI",
+      "description": "Midjourney, DALL·E, and Stable Diffusion from scratch. Style guides, prompt formulas, and workflows for creators and marketers.",
+      "level": "Beginner",
+      "lessons": 20,
+      "duration": "5 hours",
+      "topics": [
+        "Midjourney",
+        "DALL·E",
+        "Style Guides",
+        "Commercial Use"
+      ],
+      "status": "coming_soon",
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "id": "c5",
+      "title": "Freelancing with AI",
+      "subtitle": "Turn AI Skills Into Income",
+      "description": "The exact services clients are paying for, how to price them, where to find customers, and how to deliver with AI tools.",
+      "level": "Beginner",
+      "lessons": 12,
+      "duration": "3 hours",
+      "topics": [
+        "Freelancing",
+        "Pricing",
+        "Client Work",
+        "AI Tools"
+      ],
+      "status": "coming_soon",
+      "featured": false,
+      "badge": "New"
+    },
+    {
+      "id": "c6",
+      "title": "Build AI Agents",
+      "subtitle": "Autonomous AI That Works for You",
+      "description": "Design and deploy AI agents that browse the web, write code, manage files, and complete multi-step tasks without supervision.",
+      "level": "Advanced",
+      "lessons": 22,
+      "duration": "7 hours",
+      "topics": [
+        "AI Agents",
+        "Tool Use",
+        "LangChain",
+        "Autonomy"
+      ],
+      "status": "coming_soon",
+      "featured": false,
+      "badge": ""
+    }
+  ],
+  "waitlist": {
+    "eyebrow": "Be First In",
+    "heading": "Join the Waitlist",
+    "description": "Courses are in production. Join the waitlist and get early access, launch discounts, and behind-the-scenes updates.",
+    "placeholder": "Enter your email",
+    "cta": "Get Early Access",
+    "disclaimer": "No spam. Unsubscribe anytime."
+  }
+}

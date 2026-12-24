@@ -1,0 +1,77 @@
+{
+  "hero": {
+    "eyebrow": "About the Creator",
+    "heading1": "Hey, I'm",
+    "heading2": "Succhu",
+    "tagline": "AI educator, content creator, and your guide to the age of artificial intelligence.",
+    "ctaYoutube": "Subscribe on YouTube",
+    "ctaVideos": "Watch Videos",
+    "youtubeUrl": "https://www.youtube.com/@AI_Simplified67"
+  },
+  "story": {
+    "eyebrow": "My Story",
+    "heading": "Why I Started AI Simplified",
+    "p1": "A few years ago, I found myself completely overwhelmed by AI. Every article was full of jargon. Every tutorial assumed you already had a PhD. I kept asking: why isn't there a place that just explains this stuff clearly?",
+    "p2": "So I built one. AI Simplified started as a personal project — a way to document what I was learning and share it with others who felt the same way. What began as a few YouTube videos quickly grew into a community of thousands of curious learners.",
+    "p3": "Today, my mission is simple: make artificial intelligence accessible to everyone. Not just engineers. Not just researchers. Everyone. Because AI is going to shape the next decade, and I believe every person deserves to understand it."
+  },
+  "mission": {
+    "eyebrow": "Mission",
+    "heading": "What Drives Me",
+    "cards": [
+      {
+        "id": "m1",
+        "title": "Clarity Over Complexity",
+        "desc": "I translate dense AI concepts into plain language anyone can understand — no PhD required."
+      },
+      {
+        "id": "m2",
+        "title": "Practical Over Theoretical",
+        "desc": "Every lesson connects to something you can actually do today. Real tools, real use cases, real results."
+      },
+      {
+        "id": "m3",
+        "title": "Free for Everyone",
+        "desc": "Knowledge shouldn't have a paywall. Everything on AI Simplified is free and always will be."
+      }
+    ]
+  },
+  "stats": {
+    "s1Number": "10,000+",
+    "s1Label": "Learners worldwide",
+    "s2Number": "50+",
+    "s2Label": "AI topics covered",
+    "s3Number": "100%",
+    "s3Label": "Free to access",
+    "s4Number": "2025",
+    "s4Label": "Year launched"
+  },
+  "social": {
+    "eyebrow": "Find Me Online",
+    "heading": "Let's Connect",
+    "description": "Follow along for daily AI insights, tutorials, and the latest in artificial intelligence.",
+    "links": [
+      {
+        "id": "s1",
+        "platform": "YouTube",
+        "handle": "@AI_Simplified67",
+        "url": "https://www.youtube.com/@AI_Simplified67",
+        "desc": "Weekly AI tutorials and deep dives"
+      },
+      {
+        "id": "s4",
+        "platform": "Instagram",
+        "handle": "@aisimplifiedworld",
+        "url": "https://instagram.com/aisimplifiedworld",
+        "desc": "Behind the scenes and quick AI explainers"
+      }
+    ]
+  },
+  "cta": {
+    "heading1": "Ready to Understand",
+    "heading2": "AI?",
+    "description": "Start with the videos, explore the topics, and join thousands of learners who are already ahead of the curve.",
+    "ctaVideos": "Watch Videos",
+    "ctaExplore": "Explore AI Topics"
+  }
+}

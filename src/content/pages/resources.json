@@ -1,0 +1,275 @@
+{
+  "hero": {
+    "eyebrow": "Resources",
+    "heading1": "The AI",
+    "heading2": "Toolkit",
+    "description": "Every tool, platform, and resource you need to work smarter with AI — handpicked and organized so you can find what matters fast."
+  },
+  "categories": [
+    {
+      "id": "rc-all",
+      "label": "All",
+      "value": "all"
+    },
+    {
+      "id": "rc-chatbots",
+      "label": "Chatbots & LLMs",
+      "value": "chatbots"
+    },
+    {
+      "id": "rc-image",
+      "label": "Image Generation",
+      "value": "image"
+    },
+    {
+      "id": "rc-video",
+      "label": "Video & Audio",
+      "value": "video"
+    },
+    {
+      "id": "rc-productivity",
+      "label": "Productivity",
+      "value": "productivity"
+    },
+    {
+      "id": "rc-automation",
+      "label": "Automation",
+      "value": "automation"
+    },
+    {
+      "id": "rc-coding",
+      "label": "Coding",
+      "value": "coding"
+    },
+    {
+      "id": "rc-learning",
+      "label": "Learning",
+      "value": "learning"
+    }
+  ],
+  "resources": [
+    {
+      "id": "r1",
+      "category": "chatbots",
+      "name": "ChatGPT",
+      "description": "The world's most popular AI assistant. Great for writing, research, coding, and brainstorming.",
+      "url": "https://chat.openai.com",
+      "badge": "Essential",
+      "free": true
+    },
+    {
+      "id": "r2",
+      "category": "chatbots",
+      "name": "Claude",
+      "description": "Anthropic's AI — exceptional at long documents, nuanced writing, and following complex instructions.",
+      "url": "https://claude.ai",
+      "badge": "Top Pick",
+      "free": true
+    },
+    {
+      "id": "r3",
+      "category": "chatbots",
+      "name": "Gemini",
+      "description": "Google's multimodal AI. Integrates with Google Workspace and excels at real-time web search.",
+      "url": "https://gemini.google.com",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r4",
+      "category": "chatbots",
+      "name": "Perplexity AI",
+      "description": "AI-powered search engine that cites its sources. The best way to research anything online.",
+      "url": "https://www.perplexity.ai",
+      "badge": "Top Pick",
+      "free": true
+    },
+    {
+      "id": "r5",
+      "category": "image",
+      "name": "Midjourney",
+      "description": "The gold standard for AI image generation. Stunning artistic quality with a simple prompt interface.",
+      "url": "https://www.midjourney.com",
+      "badge": "Essential",
+      "free": false
+    },
+    {
+      "id": "r6",
+      "category": "image",
+      "name": "DALL·E 3",
+      "description": "OpenAI's image generator built into ChatGPT. Great for quick visuals without leaving your workflow.",
+      "url": "https://openai.com/dall-e-3",
+      "badge": "",
+      "free": false
+    },
+    {
+      "id": "r7",
+      "category": "image",
+      "name": "Adobe Firefly",
+      "description": "Adobe's AI image tools — commercially safe, trained on licensed content, and built into Creative Cloud.",
+      "url": "https://firefly.adobe.com",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r8",
+      "category": "image",
+      "name": "Leonardo AI",
+      "description": "Powerful image generation with fine-tuned models for game assets, concept art, and product visuals.",
+      "url": "https://leonardo.ai",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r9",
+      "category": "video",
+      "name": "ElevenLabs",
+      "description": "The best AI voice generator. Clone voices, create narrations, and produce studio-quality audio.",
+      "url": "https://elevenlabs.io",
+      "badge": "Top Pick",
+      "free": true
+    },
+    {
+      "id": "r10",
+      "category": "video",
+      "name": "HeyGen",
+      "description": "Create AI avatar videos in minutes. Perfect for explainers, marketing, and multilingual content.",
+      "url": "https://www.heygen.com",
+      "badge": "",
+      "free": false
+    },
+    {
+      "id": "r11",
+      "category": "video",
+      "name": "Runway ML",
+      "description": "AI video generation and editing. Gen-3 Alpha produces cinematic clips from text or image prompts.",
+      "url": "https://runwayml.com",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r12",
+      "category": "video",
+      "name": "Suno",
+      "description": "Generate full songs with vocals and instruments from a text prompt. Music creation reimagined.",
+      "url": "https://suno.ai",
+      "badge": "New",
+      "free": true
+    },
+    {
+      "id": "r13",
+      "category": "productivity",
+      "name": "Notion AI",
+      "description": "AI built into Notion. Summarize notes, draft content, and query your entire workspace with natural language.",
+      "url": "https://www.notion.so/product/ai",
+      "badge": "",
+      "free": false
+    },
+    {
+      "id": "r14",
+      "category": "productivity",
+      "name": "Otter.ai",
+      "description": "Real-time AI meeting transcription and summaries. Never take notes in a meeting again.",
+      "url": "https://otter.ai",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r15",
+      "category": "productivity",
+      "name": "Gamma",
+      "description": "Create beautiful presentations, documents, and websites with AI in seconds — no design skills needed.",
+      "url": "https://gamma.app",
+      "badge": "Top Pick",
+      "free": true
+    },
+    {
+      "id": "r16",
+      "category": "automation",
+      "name": "n8n",
+      "description": "Open-source workflow automation with native AI nodes. Build powerful automations without code.",
+      "url": "https://n8n.io",
+      "badge": "Essential",
+      "free": true
+    },
+    {
+      "id": "r17",
+      "category": "automation",
+      "name": "Make",
+      "description": "Visual automation platform connecting 1,500+ apps. Drag-and-drop workflows with AI integrations.",
+      "url": "https://www.make.com",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r18",
+      "category": "automation",
+      "name": "Zapier",
+      "description": "The easiest way to automate tasks between apps. Thousands of integrations with AI-powered Zaps.",
+      "url": "https://zapier.com",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r19",
+      "category": "coding",
+      "name": "Cursor",
+      "description": "The AI-first code editor. Understands your entire codebase and writes, edits, and debugs with you.",
+      "url": "https://cursor.sh",
+      "badge": "Essential",
+      "free": true
+    },
+    {
+      "id": "r20",
+      "category": "coding",
+      "name": "GitHub Copilot",
+      "description": "AI pair programmer built into VS Code. Autocompletes code, explains functions, and writes tests.",
+      "url": "https://github.com/features/copilot",
+      "badge": "",
+      "free": false
+    },
+    {
+      "id": "r21",
+      "category": "coding",
+      "name": "v0 by Vercel",
+      "description": "Generate full React UI components from a text description. Ship frontend faster than ever.",
+      "url": "https://v0.dev",
+      "badge": "New",
+      "free": true
+    },
+    {
+      "id": "r22",
+      "category": "learning",
+      "name": "DeepLearning.AI",
+      "description": "Andrew Ng's platform for AI education. Short courses on LLMs, agents, and prompt engineering.",
+      "url": "https://www.deeplearning.ai",
+      "badge": "Top Pick",
+      "free": true
+    },
+    {
+      "id": "r23",
+      "category": "learning",
+      "name": "Fast.ai",
+      "description": "Practical deep learning for coders. Top-down approach that gets you building real models fast.",
+      "url": "https://www.fast.ai",
+      "badge": "",
+      "free": true
+    },
+    {
+      "id": "r24",
+      "category": "learning",
+      "name": "Hugging Face",
+      "description": "The GitHub of AI. Thousands of open-source models, datasets, and spaces to explore and deploy.",
+      "url": "https://huggingface.co",
+      "badge": "Essential",
+      "free": true
+    }
+  ],
+  "cta": {
+    "eyebrow": "Missing a tool?",
+    "heading": "Suggest a Resource",
+    "description": "Know a tool that belongs here? I'm always updating this list with the best AI resources.",
+    "buttonLabel": "Send a Suggestion",
+    "buttonUrl": "https://www.youtube.com/@AI_Simplified67"
+  }
+}

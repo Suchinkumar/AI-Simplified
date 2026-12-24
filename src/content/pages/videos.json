@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "eyebrow": "YouTube Channel",
+    "heading1": "AI Simplified",
+    "heading2": "Videos",
+    "description": "Watch, learn, and level up your AI knowledge. New videos every week from the @AI_Simplified67 channel.",
+    "ctaSubscribe": "Subscribe on YouTube",
+    "channelUrl": "https://www.youtube.com/@AI_Simplified67"
+  },
+  "filters": {
+    "all": "All Videos",
+    "recent": "Most Recent",
+    "popular": "Most Viewed"
+  },
+  "empty": {
+    "heading": "No videos found",
+    "description": "Check back soon for new content from AI Simplified."
+  },
+  "loadMore": "Load More Videos",
+  "watchOn": "Watch on YouTube",
+  "views": "views",
+  "likes": "likes"
+}

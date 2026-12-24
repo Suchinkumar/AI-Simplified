@@ -1,0 +1,18 @@
+{
+  "brand": "AI Simplified",
+  "loginWelcome": "Welcome back",
+  "signupWelcome": "Join the community",
+  "loginTab": "Sign In",
+  "signupTab": "Sign Up",
+  "googleCta": "Continue with Google",
+  "dividerText": "or continue with email",
+  "namePlaceholder": "Your name",
+  "emailPlaceholder": "Email address",
+  "passwordPlaceholder": "Password",
+  "loginSubmit": "Sign In",
+  "signupSubmit": "Create Account",
+  "footerText": "By continuing, you agree to our",
+  "termsLabel": "Terms",
+  "privacyLabel": "Privacy Policy",
+  "backLabel": "AI Simplified"
+}
