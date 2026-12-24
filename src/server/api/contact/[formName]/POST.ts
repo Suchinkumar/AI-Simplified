@@ -265,7 +265,7 @@ export default async function handler(req: Request, res: Response): Promise<void
 		await db.insert(contactSubmission).values({
 			id: randomUUID(),
 			formName,
-			name: typeof body.user?.name === "string" ? body.user.name : null,
+			name,
 			email: String(email),
 			topic: typeof topicValue === "string" ? topicValue : null,
 			message: String(messageBody),
