@@ -1,0 +1,28 @@
+{
+  "pages/home/video-thumb-1": {
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2226479351"
+  },
+  "pages/home/video-thumb-2": {
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2272531535"
+  },
+  "pages/home/video-thumb-3": {
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2278023929"
+  },
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png",
+    "darkSurfaceUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png"
+  },
+  "pages/about/creator-portrait": {
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/1502170612"
+  }
+}
