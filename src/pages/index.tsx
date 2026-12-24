@@ -369,7 +369,9 @@ export default function HomePage() {
         <meta property="og:title" content="AI Simplified — Understand AI. Unlock Your Potential." />
         <meta property="og:description" content="Making AI Simple. Making Possibilities Infinite. Your complete AI learning experience." />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
       </Helmet>
 
       <div className="hidden md:block">

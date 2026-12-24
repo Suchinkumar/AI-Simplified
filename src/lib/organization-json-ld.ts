@@ -9,6 +9,7 @@ export function buildOrganizationNode(params: {
   siteUrl: string;
   name: string;
   logo?: string;
+  image?: string;
   businessType?: string;
 }): Record<string, unknown> {
   const businessType = params.businessType ?? 'Organization';
@@ -22,6 +23,9 @@ export function buildOrganizationNode(params: {
   if (params.logo) {
     node.logo = params.logo;
   }
+  if (params.image) {
+    node.image = params.image;
+  }
 
   const sameAs = getSameAsUrls();
   if (sameAs.length > 0) {
@@ -34,12 +38,16 @@ export function buildOrganizationNode(params: {
 export function buildHomepageSameAsJsonLdDocument(params: {
   siteUrl: string;
   organizationName: string;
+  logo?: string;
+  image?: string;
 }): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     ...buildOrganizationNode({
       siteUrl: params.siteUrl,
       name: params.organizationName,
+      logo: params.logo,
+      image: params.image,
     }),
   };
 }
