@@ -17,6 +17,11 @@ export default function ContactPage() {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
+  function isValidEmail(value: string): boolean {
+    // Practical check: local@domain.tld (no spaces)
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -28,6 +33,27 @@ export default function ContactPage() {
     const topic   = String(formData.get('topic')   ?? '');
     const message = String(formData.get('message') ?? '').trim();
 
+    if (!name) {
+      setStatus('error');
+      setErrorMsg('Please enter your name.');
+      return;
+    }
+    if (!email) {
+      setStatus('error');
+      setErrorMsg('Please enter your email address.');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (!message) {
+      setStatus('error');
+      setErrorMsg('Please enter a message.');
+      return;
+    }
+
     setStatus('sending');
     setErrorMsg('');
 
@@ -37,7 +63,7 @@ export default function ContactPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           conversation: {
-            messages_attributes: [{ body: message || 'New contact form submission' }],
+            messages_attributes: [{ body: message }],
             data: {
               __gd_contact_form_title: 'Contact — AI Simplified',
               'Topic': topic,

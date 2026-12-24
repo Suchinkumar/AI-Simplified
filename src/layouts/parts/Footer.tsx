@@ -46,7 +46,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <img
-              src="/airo-assets/images/logo/horizontal/dark"
+              src="/assets/uploads/airo-logo-shimmer-horizontal.svg"
               alt="AI Simplified"
               className="h-auto max-h-10 w-auto max-w-[160px] object-contain"
             />

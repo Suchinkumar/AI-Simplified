@@ -175,17 +175,29 @@ export default async function handler(req: Request, res: Response): Promise<void
 		return;
 	}
 
-	// Input validation — require an email. Inbox replies to a contact form by
-	// email, so a visitor without one cannot get an answer.
-	const email = body?.user?.email;
-	if (!email) {
-		res.status(400).json({ success: false, error: "user.email is required" });
+	// Input validation — name, valid email, and non-empty message are required.
+	const nameRaw = body?.user?.name;
+	const name = typeof nameRaw === "string" ? nameRaw.trim() : "";
+	if (!name) {
+		res.status(400).json({ success: false, error: "Please enter your name." });
 		return;
 	}
 
-	const messageBody = body?.conversation?.messages_attributes?.[0]?.body;
+	const emailRaw = body?.user?.email;
+	const email = typeof emailRaw === "string" ? emailRaw.trim() : "";
+	if (!email) {
+		res.status(400).json({ success: false, error: "Please enter your email address." });
+		return;
+	}
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+		res.status(400).json({ success: false, error: "Please enter a valid email address." });
+		return;
+	}
+
+	const messageRaw = body?.conversation?.messages_attributes?.[0]?.body;
+	const messageBody = typeof messageRaw === "string" ? messageRaw.trim() : "";
 	if (!messageBody) {
-		res.status(400).json({ success: false, error: "conversation message body is required" });
+		res.status(400).json({ success: false, error: "Please enter a message." });
 		return;
 	}
 
@@ -234,7 +246,7 @@ export default async function handler(req: Request, res: Response): Promise<void
 			category_id: formConfig.categoryId,
 			// Only email and name. If user.mobile is sent, Inbox makes the phone
 			// number the contact's login and drops the email, so replies fail.
-			user: { email, name: body.user?.name },
+			user: { email, name },
 			data: {
 				[CONTACT_FORM_TITLE_KEY]: formName,
 				...safeVisitorData,
@@ -253,7 +265,7 @@ export default async function handler(req: Request, res: Response): Promise<void
 		await db.insert(contactSubmission).values({
 			id: randomUUID(),
 			formName,
-			name: typeof body.user?.name === "string" ? body.user.name : null,
+			name,
 			email: String(email),
 			topic: typeof topicValue === "string" ? topicValue : null,
 			message: String(messageBody),
