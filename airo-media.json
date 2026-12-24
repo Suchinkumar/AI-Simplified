@@ -1,0 +1,178 @@
+{
+  "pages/home/video-thumb-1": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2226479351",
+    "searchQuery": "artificial intelligence neural network glowing purple blue abstract",
+    "alternatives": [
+      "https://isteam.test-wsimg.com/getty/2264412310",
+      "https://isteam.test-wsimg.com/getty/2228257763"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-22T04:34:42.791Z",
+    "lastUpdated": "2026-12-22T04:34:42.791Z",
+    "gettyId": "2226479351",
+    "alternativeGettyIds": [
+      "2264412310",
+      "2228257763"
+    ]
+  },
+  "pages/home/video-thumb-2": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2272531535",
+    "searchQuery": "AI machine learning data visualization futuristic technology",
+    "alternatives": [
+      "https://isteam.test-wsimg.com/getty/2267270490",
+      "https://isteam.test-wsimg.com/getty/2286071277"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-22T04:34:43.237Z",
+    "lastUpdated": "2026-12-22T04:34:43.237Z",
+    "gettyId": "2272531535",
+    "alternativeGettyIds": [
+      "2267270490",
+      "2286071277"
+    ]
+  },
+  "pages/home/video-thumb-3": {
+    "orientations": "horizontal",
+    "graphicalStyles": "photography",
+    "minimumSize": "large",
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/2278023929",
+    "searchQuery": "prompt engineering chatbot AI interface glowing screen",
+    "alternatives": [
+      "https://isteam.test-wsimg.com/getty/2248352704",
+      "https://isteam.test-wsimg.com/getty/2286810130"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-22T04:34:44.092Z",
+    "lastUpdated": "2026-12-22T04:34:44.092Z",
+    "gettyId": "2278023929",
+    "alternativeGettyIds": [
+      "2248352704",
+      "2286810130"
+    ]
+  },
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png",
+    "searchQuery": "A bold futuristic logo for \"AI Simplified\" — a geometric neural network node mar",
+    "alternatives": [],
+    "solidUrlMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-original-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+    },
+    "mockupUrlMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+    },
+    "landscapeMockupUrlMap": {},
+    "logoSourceMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png": {
+        "sessionId": "fe58883e-3bf6-4c63-be4c-2acd493c6acc",
+        "logoId": "6aa7146f-1bf5-4af4-8870-c498d42749ea",
+        "groupId": "a342b9a2-164a-4e68-bfd8-aa1530076de4"
+      }
+    },
+    "productMockupsMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png": [
+        {
+          "type": "mug",
+          "label": "Mug",
+          "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-mug-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+        },
+        {
+          "type": "card",
+          "label": "Business Card",
+          "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-card-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+        },
+        {
+          "type": "tshirt",
+          "label": "T-Shirt",
+          "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-tshirt-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+        },
+        {
+          "type": "box",
+          "label": "Packaging",
+          "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-box-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+        }
+      ]
+    },
+    "productMockups": [
+      {
+        "type": "mug",
+        "label": "Mug",
+        "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-mug-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+      },
+      {
+        "type": "card",
+        "label": "Business Card",
+        "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-card-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+      },
+      {
+        "type": "tshirt",
+        "label": "T-Shirt",
+        "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-tshirt-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+      },
+      {
+        "type": "box",
+        "label": "Packaging",
+        "url": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-mockup-box-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png"
+      }
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-22T04:34:54.222Z",
+    "lastUpdated": "2026-12-22T04:35:34.739Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#080b18",
+    "darkSurfaceUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/fe58883e-3bf6-4c63-be4c-2acd493c6acc/horizontal-transparent-6aa7146f-1bf5-4af4-8870-c498d42749ea/logo-logo.png",
+    "logoGroupId": "a342b9a2-164a-4e68-bfd8-aa1530076de4"
+  },
+  "logo/favicon": {
+    "mediaType": "logo",
+    "currentUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png",
+    "searchQuery": "favicon",
+    "alternatives": [],
+    "logoSourceMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png": {
+        "sessionId": "a73b43b5-a882-44c0-8aaf-66f921fe7557",
+        "logoId": "ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a",
+        "groupId": "a342b9a2-164a-4e68-bfd8-aa1530076de4"
+      }
+    },
+    "logoGroupId": "a342b9a2-164a-4e68-bfd8-aa1530076de4",
+    "solidUrlMap": {
+      "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-original-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png"
+    },
+    "userModified": false,
+    "createdAt": "2026-12-22T04:35:18.772Z",
+    "lastUpdated": "2026-12-22T04:35:34.895Z",
+    "surfaceMode": "dark",
+    "generatedForSurfaceColor": "#080b18",
+    "darkSurfaceUrl": "https://isteam.test-wsimg.com/genai-assistant/logoagent/customer/d06dceab-efa4-4ae0-9dfb-d1d980003e14/session/a73b43b5-a882-44c0-8aaf-66f921fe7557/favicon-transparent-ccdeee77-58fc-4060-a3c2-3ee9b6d52d8a/logo-logo.png"
+  },
+  "pages/about/creator-portrait": {
+    "orientations": "vertical",
+    "graphicalStyles": "photography",
+    "minimumSize": "medium",
+    "mediaType": "image",
+    "currentUrl": "https://isteam.test-wsimg.com/getty/1502170612",
+    "searchQuery": "young asian man content creator smiling professional portrait studio",
+    "alternatives": [
+      "https://isteam.test-wsimg.com/getty/2229048409",
+      "https://isteam.test-wsimg.com/getty/1308688372"
+    ],
+    "userModified": false,
+    "createdAt": "2026-12-22T05:21:30.233Z",
+    "lastUpdated": "2026-12-22T05:21:30.233Z",
+    "gettyId": "1502170612",
+    "alternativeGettyIds": [
+      "2229048409",
+      "1308688372"
+    ]
+  }
+}
