@@ -13,6 +13,7 @@ import contact__formName__post from "./api/contact/[formName]/POST";
 import health__get from "./api/health/GET";
 import razorpay__create_order__post from "./api/razorpay/create-order/POST";
 import razorpay__verify__post from "./api/razorpay/verify/POST";
+import resources__suggest__post from "./api/resources/suggest/POST";
 import youtube__get from "./api/youtube/GET";
 // </api-imports>
 import {
@@ -269,6 +270,7 @@ app.post("/api/contact/:formName", contact__formName__post);
 app.get("/api/health", health__get);
 app.post("/api/razorpay/create-order", razorpay__create_order__post);
 app.post("/api/razorpay/verify", razorpay__verify__post);
+app.post("/api/resources/suggest", resources__suggest__post);
 app.get("/api/youtube", youtube__get);
 // </api-registrations>
 

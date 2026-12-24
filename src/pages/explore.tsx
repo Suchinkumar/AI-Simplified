@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Bot, Terminal, Sparkles, Image, Zap, Briefcase,
   Workflow, Brain, PenLine, DollarSign, Settings, Video,
-  Search, ArrowUpRight, TrendingUp, Mail, ChevronRight,
+  Search, ArrowUpRight, TrendingUp, Mail, ChevronRight, X, Youtube,
 } from 'lucide-react';
 import { explore } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
+
+type Topic = (typeof explore.topics)[number];
 
 // Map icon string → Lucide component
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
@@ -45,6 +47,7 @@ export default function ExplorePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
 
   const isVisible = (category: string, title: string, description: string) => {
     const matchCat = activeCategory === 'all' || category === activeCategory;
@@ -226,17 +229,16 @@ export default function ExplorePage() {
                 const visible = isVisible(topic.category, topic.title, topic.description);
                 const IconComp = ICON_MAP[topic.icon] ?? Sparkles;
                 return (
-                  <motion.a
+                  <motion.button
                     key={topic.id}
-                    href={topic.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    type="button"
+                    onClick={() => setSelectedTopic(topic)}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: (i % 3) * 0.07 }}
                     whileHover={{ y: -4 }}
-                    className={`group relative flex flex-col p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.5)] transition-all duration-300 cursor-pointer overflow-hidden ${visible ? '' : 'hidden'}`}
+                    className={`group relative flex flex-col text-left p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.5)] transition-all duration-300 cursor-pointer overflow-hidden ${visible ? '' : 'hidden'}`}
                   >
                     {/* Hover glow */}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-br from-[hsl(var(--neon-purple)/0.05)] to-transparent rounded-2xl" />
@@ -269,11 +271,11 @@ export default function ExplorePage() {
                         {topic.level}
                       </span>
                       <span className="flex items-center gap-1 text-xs text-white/40 group-hover:text-[hsl(var(--neon-cyan))] transition-colors duration-200">
-                        Watch now
+                        Learn more
                         <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                       </span>
                     </div>
-                  </motion.a>
+                  </motion.button>
                 );
               })}
             </div>
@@ -344,6 +346,79 @@ export default function ExplorePage() {
         </section>
 
       </main>
+
+      <AnimatePresence>
+        {selectedTopic && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={(e) => { if (e.target === e.currentTarget) setSelectedTopic(null); }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: 'spring', damping: 24, stiffness: 300 }}
+              className="relative w-full max-w-lg rounded-2xl border border-[hsl(var(--neon-purple)/0.3)] bg-[hsl(var(--surface-card-dark))] p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                onClick={() => setSelectedTopic(null)}
+                aria-label="Close"
+                className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+
+              {(() => {
+                const IconComp = ICON_MAP[selectedTopic.icon] ?? Sparkles;
+                return (
+                  <div className="p-3 w-14 h-14 rounded-xl bg-[hsl(var(--neon-purple)/0.12)] border border-[hsl(var(--neon-purple)/0.2)] text-[hsl(var(--neon-purple))] flex items-center justify-center mb-5">
+                    <IconComp size={24} />
+                  </div>
+                );
+              })()}
+
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${LEVEL_COLORS[selectedTopic.level] ?? ''}`}>
+                  {selectedTopic.level}
+                </span>
+                {selectedTopic.tag ? (
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${TAG_COLORS[selectedTopic.tag] ?? ''}`}>
+                    {selectedTopic.tag}
+                  </span>
+                ) : null}
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-3" style={{ fontFamily: 'var(--font-heading)' }}>
+                {selectedTopic.title}
+              </h3>
+              <p className="text-white/60 leading-relaxed mb-7">
+                {selectedTopic.description}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={selectedTopic.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[hsl(var(--neon-pink))] text-white font-semibold text-sm hover:opacity-90 transition-opacity"
+                >
+                  <Youtube size={17} />
+                  Watch on YouTube
+                </a>
+                <button
+                  onClick={() => setSelectedTopic(null)}
+                  className="px-6 py-3 rounded-xl border border-[hsl(var(--border))] text-white/70 font-semibold text-sm hover:text-white hover:border-[hsl(var(--neon-purple)/0.4)] transition-all"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
