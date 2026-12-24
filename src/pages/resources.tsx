@@ -3,8 +3,8 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
 import { Sparkles, ExternalLink, Wrench, CheckCircle } from 'lucide-react';
 import { resources } from 'virtual:content';
-
-const SITE_URL = 'https://aisimplified.ai';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
 const BADGE_STYLES: Record<string, string> = {
   Essential: 'text-[hsl(var(--neon-purple))] bg-[hsl(var(--neon-purple)/0.12)] border-[hsl(var(--neon-purple)/0.3)]',
@@ -13,6 +13,8 @@ const BADGE_STYLES: Record<string, string> = {
 };
 
 export default function ResourcesPage() {
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [activeCategory, setActiveCategory] = useState('all');
 
   const isVisible = (category: string) =>
@@ -23,12 +25,12 @@ export default function ResourcesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    '@id': `${SITE_URL}/resources#webpage`,
+    '@id': `${siteUrl}/resources#webpage`,
     name: 'AI Resources & Tools — AI Simplified',
-    url: `${SITE_URL}/resources`,
+    url: `${siteUrl}/resources`,
     description: resources.hero.description,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
   };
 
   return (
@@ -39,12 +41,14 @@ export default function ResourcesPage() {
         <meta property="og:title" content="AI Resources & Tools — AI Simplified" />
         <meta property="og:description" content={resources.hero.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/resources`} />
-        <meta property="og:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta property="og:url" content={`${siteUrl}/resources`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Resources & Tools — AI Simplified" />
         <meta name="twitter:description" content={resources.hero.description} />
-        <meta name="twitter:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 

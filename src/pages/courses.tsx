@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { courses } from 'virtual:content';
 import RazorpayModal from '@/components/RazorpayModal';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
 // Price labels shown on cards (matches server-side COURSE_PRICES)
 const COURSE_PRICE_LABELS: Record<string, string> = {
@@ -17,8 +19,6 @@ const COURSE_PRICE_LABELS: Record<string, string> = {
   c5: '₹1,999',
   c6: '₹2,999',
 };
-
-const SITE_URL = 'https://aisimplified.ai';
 
 const LEVEL_STYLES: Record<string, string> = {
   Beginner:     'text-[hsl(var(--success))] bg-[hsl(var(--success)/0.1)] border-[hsl(var(--success)/0.2)]',
@@ -35,6 +35,8 @@ const BADGE_STYLES: Record<string, string> = {
 const STAT_ICONS = [GraduationCap, Users, Zap];
 
 export default function CoursesPage() {
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
   const [modalCourse, setModalCourse] = useState<{ id: string; title: string; subtitle: string } | null>(null);
@@ -51,12 +53,12 @@ export default function CoursesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    '@id': `${SITE_URL}/courses#webpage`,
+    '@id': `${siteUrl}/courses#webpage`,
     name: 'AI Courses — AI Simplified',
-    url: `${SITE_URL}/courses`,
+    url: `${siteUrl}/courses`,
     description: courses.hero.description,
-    isPartOf: { '@id': `${SITE_URL}/#website` },
-    about: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
   };
 
   return (
@@ -67,12 +69,14 @@ export default function CoursesPage() {
         <meta property="og:title" content="AI Courses — AI Simplified" />
         <meta property="og:description" content={courses.hero.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/courses`} />
-        <meta property="og:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta property="og:url" content={`${siteUrl}/courses`} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Courses — AI Simplified" />
         <meta name="twitter:description" content={courses.hero.description} />
-        <meta name="twitter:image" content={`${SITE_URL}/profile.jpg`} />
+        <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 

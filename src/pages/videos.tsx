@@ -3,6 +3,8 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
 import { Youtube, Play, Eye, ThumbsUp, Clock, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
 import { videos as content } from 'virtual:content';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
 
 interface YTVideo {
@@ -143,6 +145,8 @@ function SkeletonCard() {
 
 export default function VideosPage() {
   const { channel } = useYouTubeChannel();
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
   const [videoList, setVideoList] = useState<YTVideo[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -187,9 +191,11 @@ export default function VideosPage() {
         <meta property="og:title" content="Videos — AI Simplified" />
         <meta property="og:description" content="Watch AI Simplified videos on YouTube. Learn AI tools, prompt engineering, and more." />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
       </Helmet>
 
       {/* Hero — channel banner + profile */}

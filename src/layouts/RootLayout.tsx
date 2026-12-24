@@ -6,7 +6,8 @@ import HomepageSameAsJsonLd from '@/components/HomepageSameAsJsonLd';
 import Footer from '@/layouts/parts/Footer';
 import Header from '@/layouts/parts/Header';
 import Website from '@/layouts/Website';
-import { siteMeta, siteProfileImageUrl } from '@/lib/site-meta';
+import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
+import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
 /**
  * Root layout component that wraps all pages with consistent header and footer.
@@ -22,7 +23,8 @@ interface RootLayoutProps {
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
-  const profileImage = siteProfileImageUrl();
+  const siteUrl = useJsonLdSiteUrl();
+  const ogImage = siteOgImageUrl(siteUrl);
 
   return (
     <Website>
@@ -33,14 +35,18 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta property="og:site_name" content={siteMeta.name} />
         <meta property="og:title" content={siteMeta.name} />
         <meta property="og:description" content={siteMeta.summary} />
-        <meta property="og:image" content={profileImage} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:secure_url" content={ogImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(siteMeta.ogImageWidth)} />
+        <meta property="og:image:height" content={String(siteMeta.ogImageHeight)} />
         <meta property="og:image:alt" content={`${siteMeta.name} profile`} />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={siteMeta.name} />
         <meta name="twitter:description" content={siteMeta.summary} />
-        <meta name="twitter:image" content={profileImage} />
+        <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={`${siteMeta.name} profile`} />
-        <link rel="image_src" href={profileImage} />
+        <link rel="image_src" href={ogImage} />
       </Helmet>
       <HomepageSameAsJsonLd />
       <ScrollRestoration />
