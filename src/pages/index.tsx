@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { home } from 'virtual:content';
 import NeuralGlobe from '@/components/NeuralGlobe';
+import ParticleField3D from '@/components/ParticleField3D';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
@@ -363,8 +364,11 @@ export default function HomePage() {
         <CustomCursor />
       </div>
 
+      {/* Site-wide interactive 3D particle field (reacts to pointer + scroll) */}
+      <ParticleField3D className="fixed inset-0 z-0 opacity-70" />
+
       {/* HERO */}
-      <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+      <section id="home" className="relative z-10 min-h-screen flex items-center overflow-hidden">
         <NeuralBackground />
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[hsl(var(--neon-purple)/0.12)] rounded-full blur-3xl" />
@@ -487,7 +491,7 @@ export default function HomePage() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="relative py-32 overflow-hidden">
+      <section id="about" className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 right-0 w-96 h-96 bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -580,7 +584,7 @@ export default function HomePage() {
       </section>
 
       {/* EXPLORE AI TOPICS */}
-      <section id="explore" className="relative py-32 overflow-hidden">
+      <section id="explore" className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/3 w-96 h-64 bg-[hsl(var(--neon-purple)/0.06)] rounded-full blur-3xl" />
         </div>
@@ -641,7 +645,7 @@ export default function HomePage() {
       </section>
 
       {/* AI PLAYGROUND */}
-      <section className="relative py-32 overflow-hidden">
+      <section className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute bottom-0 right-1/4 w-96 h-64 bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -670,7 +674,7 @@ export default function HomePage() {
       </section>
 
       {/* PROMPT OF THE DAY */}
-      <section className="relative py-20 overflow-hidden">
+      <section className="relative z-10 py-20 overflow-hidden">
         <div className="max-w-4xl mx-auto px-6">
           <FadeUp>
             <div className="relative p-8 rounded-3xl overflow-hidden" style={{
@@ -725,7 +729,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED VIDEOS */}
-      <section id="videos" className="relative py-32 overflow-hidden">
+      <section id="videos" className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-0 w-80 h-80 bg-[hsl(var(--neon-pink)/0.04)] rounded-full blur-3xl" />
         </div>
@@ -795,7 +799,7 @@ export default function HomePage() {
       </section>
 
       {/* AI KNOWLEDGE CARDS */}
-      <section className="relative py-32 overflow-hidden">
+      <section className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 right-0 w-96 h-64 bg-[hsl(var(--neon-pink)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -819,19 +823,21 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {home.knowledge.cards.map((card, i) => (
               <FadeUp key={card.id} delay={i * 0.1}>
-                <div className="group relative p-6 rounded-2xl border border-[hsl(var(--neon-pink)/0.2)] bg-[hsl(var(--neon-pink)/0.04)] overflow-hidden cursor-pointer transition-all duration-300 hover:border-[hsl(var(--neon-pink)/0.5)] hover:shadow-[0_0_30px_hsl(var(--neon-pink)/0.1)] min-h-32">
-                  <div className="transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-2">
-                    <div className="w-10 h-10 rounded-xl bg-[hsl(var(--neon-pink)/0.15)] flex items-center justify-center mb-3">
-                      {(() => { const Icon = knowledgeIcons[i]; return <Icon size={18} className="text-[hsl(var(--neon-pink))]" />; })()}
+                <TiltCard className="h-full">
+                  <div className="group relative p-6 rounded-2xl border border-[hsl(var(--neon-pink)/0.2)] bg-[hsl(var(--neon-pink)/0.04)] overflow-hidden cursor-pointer transition-all duration-300 hover:border-[hsl(var(--neon-pink)/0.5)] hover:shadow-[0_0_30px_hsl(var(--neon-pink)/0.1)] min-h-32 h-full">
+                    <div className="transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-[hsl(var(--neon-pink)/0.15)] flex items-center justify-center mb-3">
+                        {(() => { const Icon = knowledgeIcons[i]; return <Icon size={18} className="text-[hsl(var(--neon-pink))]" />; })()}
+                      </div>
+                      <h3 className="text-base font-semibold text-white">{card.title}</h3>
+                      <p className="text-xs text-white/30 mt-1">Hover to learn →</p>
                     </div>
-                    <h3 className="text-base font-semibold text-white">{card.title}</h3>
-                    <p className="text-xs text-white/30 mt-1">Hover to learn →</p>
+                    <div className="absolute inset-0 p-6 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      <h3 className="text-sm font-semibold text-[hsl(var(--neon-pink))] mb-3">{card.title}</h3>
+                      <p className="text-sm text-white/70 leading-relaxed">{card.explanation}</p>
+                    </div>
                   </div>
-                  <div className="absolute inset-0 p-6 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                    <h3 className="text-sm font-semibold text-[hsl(var(--neon-pink))] mb-3">{card.title}</h3>
-                    <p className="text-sm text-white/70 leading-relaxed">{card.explanation}</p>
-                  </div>
-                </div>
+                </TiltCard>
               </FadeUp>
             ))}
           </div>
@@ -839,7 +845,7 @@ export default function HomePage() {
       </section>
 
       {/* CREATOR DASHBOARD PREVIEW */}
-      <section id="courses" className="relative py-32 overflow-hidden">
+      <section id="courses" className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[hsl(var(--neon-blue)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -938,7 +944,7 @@ export default function HomePage() {
       </section>
 
       {/* RESOURCES */}
-      <section id="resources" className="relative py-20 overflow-hidden">
+      <section id="resources" className="relative z-10 py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <FadeUp className="text-center mb-12">
             <span className="text-xs font-medium text-[hsl(var(--neon-cyan))] uppercase tracking-widest">Resources</span>
@@ -988,7 +994,7 @@ export default function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="relative py-32 overflow-hidden">
+      <section id="contact" className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[hsl(var(--neon-purple)/0.08)] rounded-full blur-3xl" />
         </div>

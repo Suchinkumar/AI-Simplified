@@ -67,8 +67,14 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
     let angleY = 0;
     let angleX = 0.35;
     let targetX = 0.35;
-    let targetY = 0;
     const pointer = { active: false, px: 0, py: 0 };
+
+    // Drag-to-spin with inertia.
+    let dragging = false;
+    let lastPX = 0;
+    let lastPY = 0;
+    let velY = 0; // angular velocity added by flicks
+    let velX = 0;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -104,6 +110,18 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
     document.addEventListener('visibilitychange', onVisibility);
 
     const onPointerMove = (e: PointerEvent) => {
+      if (dragging) {
+        // Drag anywhere (incl. touch) rotates the globe; flick builds velocity.
+        const dx = e.clientX - lastPX;
+        const dy = e.clientY - lastPY;
+        lastPX = e.clientX;
+        lastPY = e.clientY;
+        angleY += dx * 0.006;
+        angleX = Math.max(-1.2, Math.min(1.2, angleX + dy * 0.006));
+        velY = dx * 0.0006;
+        velX = dy * 0.0004;
+        return;
+      }
       if (e.pointerType === 'touch') return; // keep touch scrolling smooth
       const rect = canvas.getBoundingClientRect();
       pointer.active = true;
@@ -113,9 +131,27 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
     const onPointerLeave = () => {
       pointer.active = false;
     };
+    // The canvas is pointer-none; use a transparent overlay for drag capture.
+    const overlay = canvas.parentElement?.querySelector<HTMLElement>('[data-globe-overlay]') ?? null;
+    const onPointerDown = (e: PointerEvent) => {
+      dragging = true;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      velY = 0;
+      velX = 0;
+      overlay?.setPointerCapture?.(e.pointerId);
+    };
+    const onPointerUp = () => {
+      dragging = false;
+    };
     // Listen on window so parallax works even though the canvas is pointer-none.
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    if (overlay) {
+      overlay.addEventListener('pointerdown', onPointerDown);
+      overlay.addEventListener('pointerup', onPointerUp);
+      overlay.addEventListener('pointercancel', onPointerUp);
+    }
 
     const focal = 520;
 
@@ -123,23 +159,27 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
       raf = requestAnimationFrame(draw);
       if (!running || !visible) return;
 
-      // Advance rotation (slow + gentle when reduced motion is requested).
-      const baseSpin = reduceMotion ? 0.0012 : 0.0038;
-      angleY += baseSpin;
+      // Advance rotation. While dragging, the pointer handler drives angles
+      // directly; otherwise auto-spin + inertia from the last flick.
+      if (!dragging) {
+        const baseSpin = reduceMotion ? 0.0012 : 0.0038;
+        angleY += baseSpin + velY;
+        angleX = Math.max(-1.2, Math.min(1.2, angleX + velX));
+        // Decay inertia.
+        velY *= 0.95;
+        velX *= 0.95;
 
-      if (pointer.active && !reduceMotion) {
-        targetY = pointer.px * 0.6;
-        targetX = 0.35 + pointer.py * 0.5;
-      } else {
-        targetY = 0;
-        targetX = 0.35;
+        if (!pointer.active || reduceMotion) {
+          // Ease angleX back toward the resting tilt when idle.
+          angleX += (0.35 - angleX) * 0.02;
+        } else if (Math.abs(velX) < 0.0003 && Math.abs(velY) < 0.0003) {
+          targetX = 0.35 + pointer.py * 0.5;
+          angleX += (targetX - angleX) * 0.04;
+        }
       }
-      // Ease toward pointer target for buttery parallax.
-      angleX += (targetX - angleX) * 0.05;
-      const driftY = angleY + (targetY - 0) * 0.0;
 
-      const cosY = Math.cos(driftY);
-      const sinY = Math.sin(driftY);
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
       const cosX = Math.cos(angleX);
       const sinX = Math.sin(angleX);
 
@@ -236,14 +276,28 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerleave', onPointerLeave);
+      if (overlay) {
+        overlay.removeEventListener('pointerdown', onPointerDown);
+        overlay.removeEventListener('pointerup', onPointerUp);
+        overlay.removeEventListener('pointercancel', onPointerUp);
+      }
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    />
+    <div className={`relative ${className}`}>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      />
+      {/* Transparent layer that captures drag-to-spin without blocking clicks elsewhere. */}
+      <div
+        data-globe-overlay
+        className="absolute inset-0 touch-none cursor-grab active:cursor-grabbing rounded-full"
+        style={{ touchAction: 'none' }}
+        aria-hidden="true"
+      />
+    </div>
   );
 }
