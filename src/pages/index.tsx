@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, useMotionValue, useSpring } from 'motion/react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import {
   Cpu, Zap, Brain, Sparkles, Layers, TrendingUp, GraduationCap,
@@ -8,6 +8,11 @@ import {
 } from 'lucide-react';
 import { home } from 'virtual:content';
 import NeuralGlobe from '@/components/NeuralGlobe';
+import ParticleField3D from '@/components/ParticleField3D';
+import CursorSpotlight from '@/components/three-d/CursorSpotlight';
+import Helix3D from '@/components/three-d/Helix3D';
+import WaveGrid3D from '@/components/three-d/WaveGrid3D';
+import Wireframe3D from '@/components/three-d/Wireframe3D';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
@@ -148,31 +153,42 @@ function NeuralBackground() {
 
 function TiltCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0, gx: 50, gy: 50, active: false });
 
-  const onMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const onPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const x = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-    const y = -((e.clientX - rect.left) / rect.width - 0.5) * 12;
-    setTilt({ x, y });
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({ x: (py - 0.5) * 14, y: -(px - 0.5) * 14, gx: px * 100, gy: py * 100, active: true });
   }, []);
 
-  const onMouseLeave = useCallback(() => setTilt({ x: 0, y: 0 }), []);
+  const onPointerLeave = useCallback(() => setTilt({ x: 0, y: 0, gx: 50, gy: 50, active: false }), []);
 
   return (
     <div
       ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
       style={{
-        transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        transition: tilt.x === 0 ? 'transform 0.4s ease-out' : 'transform 0.1s ease-out',
+        transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${tilt.active ? 1.025 : 1})`,
+        transition: tilt.active ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+        transformStyle: 'preserve-3d',
       }}
-      className={className}
+      className={`relative ${className}`}
     >
       {children}
+      {/* Light glare that follows the cursor across the card surface */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
+        style={{
+          opacity: tilt.active ? 1 : 0,
+          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.12), transparent 55%)`,
+        }}
+      />
     </div>
   );
 }
@@ -197,12 +213,14 @@ function AIOrb() {
 }
 
 function FadeUp({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
+  // 3D flip-in: content swings up from a tilted plane as it enters the viewport.
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: 'easeOut', delay }}
+      initial={{ opacity: 0, y: 40, rotateX: 22, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
+      style={{ transformPerspective: 1000, transformOrigin: '50% 100%' }}
       className={className}
     >
       {children}
@@ -286,6 +304,12 @@ export default function HomePage() {
   const { channel } = useYouTubeChannel();
   const siteUrl = useJsonLdSiteUrl();
   const ogImage = siteOgImageUrl(siteUrl);
+  const { scrollY } = useScroll();
+  const heroOrbRotate = useTransform(scrollY, [0, 700], [0, 28]);
+  const heroOrbScale = useTransform(scrollY, [0, 700], [1, 0.82]);
+  const heroOrbY = useTransform(scrollY, [0, 700], [0, 120]);
+  const heroTextY = useTransform(scrollY, [0, 700], [0, -80]);
+  const heroTextOpacity = useTransform(scrollY, [0, 500], [1, 0.25]);
   const [featuredVideos, setFeaturedVideos] = useState<Array<{
     id: string;
     title: string;
@@ -363,8 +387,12 @@ export default function HomePage() {
         <CustomCursor />
       </div>
 
+      {/* Site-wide interactive 3D particle field (reacts to pointer + scroll) */}
+      <ParticleField3D className="fixed inset-0 z-0 opacity-70" />
+      <CursorSpotlight />
+
       {/* HERO */}
-      <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+      <section id="home" className="relative z-10 min-h-screen flex items-center overflow-hidden">
         <NeuralBackground />
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[hsl(var(--neon-purple)/0.12)] rounded-full blur-3xl" />
@@ -372,7 +400,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8">
+          <motion.div className="space-y-8" style={{ y: heroTextY, opacity: heroTextOpacity }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -464,7 +492,7 @@ export default function HomePage() {
                 </div>
               ))}
             </motion.div>
-          </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -472,7 +500,10 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
             className="flex justify-center lg:justify-end"
           >
-            <AIOrb />
+            {/* Scroll-driven 3D: the globe tilts back and recedes as you scroll away */}
+            <motion.div style={{ rotateX: heroOrbRotate, scale: heroOrbScale, y: heroOrbY, transformPerspective: 900 }}>
+              <AIOrb />
+            </motion.div>
           </motion.div>
         </div>
 
@@ -487,7 +518,10 @@ export default function HomePage() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="relative py-32 overflow-hidden">
+      <section id="about" className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-7rem] top-8 w-[20rem] h-[20rem] md:w-[30rem] md:h-[30rem] opacity-60">
+          <Wireframe3D shape="icosahedron" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 right-0 w-96 h-96 bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -580,7 +614,10 @@ export default function HomePage() {
       </section>
 
       {/* EXPLORE AI TOPICS */}
-      <section id="explore" className="relative py-32 overflow-hidden">
+      <section id="explore" className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-8rem] top-4 w-[18rem] h-[18rem] md:w-[28rem] md:h-[28rem] opacity-50">
+          <Wireframe3D shape="torus" color="34, 211, 238" accent="168, 85, 247" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/3 w-96 h-64 bg-[hsl(var(--neon-purple)/0.06)] rounded-full blur-3xl" />
         </div>
@@ -641,7 +678,10 @@ export default function HomePage() {
       </section>
 
       {/* AI PLAYGROUND */}
-      <section className="relative py-32 overflow-hidden">
+      <section className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-6rem] bottom-0 w-72 h-72 md:w-[26rem] md:h-[26rem] opacity-55">
+          <Wireframe3D shape="knot" color="34, 211, 238" accent="236, 72, 153" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute bottom-0 right-1/4 w-96 h-64 bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -670,7 +710,13 @@ export default function HomePage() {
       </section>
 
       {/* PROMPT OF THE DAY */}
-      <section className="relative py-20 overflow-hidden">
+      <section className="relative z-10 py-20 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-4rem] top-1/2 -translate-y-1/2 w-52 h-52 md:w-72 md:h-72 opacity-50">
+          <Wireframe3D shape="octahedron" color="236, 72, 153" accent="34, 211, 238" className="w-full h-full" />
+        </div>
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-4rem] top-1/2 -translate-y-1/2 w-52 h-52 md:w-72 md:h-72 opacity-50 hidden sm:block">
+          <Wireframe3D shape="cube" color="96, 165, 250" accent="168, 85, 247" speed={0.8} className="w-full h-full" />
+        </div>
         <div className="max-w-4xl mx-auto px-6">
           <FadeUp>
             <div className="relative p-8 rounded-3xl overflow-hidden" style={{
@@ -725,7 +771,10 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED VIDEOS */}
-      <section id="videos" className="relative py-32 overflow-hidden">
+      <section id="videos" className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-x-0 bottom-0 h-[55%] opacity-70">
+          <WaveGrid3D className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-0 w-80 h-80 bg-[hsl(var(--neon-pink)/0.04)] rounded-full blur-3xl" />
         </div>
@@ -795,7 +844,13 @@ export default function HomePage() {
       </section>
 
       {/* AI KNOWLEDGE CARDS */}
-      <section className="relative py-32 overflow-hidden">
+      <section className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-0 md:left-4 inset-y-0 w-36 md:w-64 opacity-60">
+          <Helix3D className="w-full h-full" />
+        </div>
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-0 md:right-4 inset-y-0 w-36 md:w-64 opacity-40 hidden lg:block">
+          <Helix3D color="34, 211, 238" accent="96, 165, 250" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 right-0 w-96 h-64 bg-[hsl(var(--neon-pink)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -819,19 +874,21 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {home.knowledge.cards.map((card, i) => (
               <FadeUp key={card.id} delay={i * 0.1}>
-                <div className="group relative p-6 rounded-2xl border border-[hsl(var(--neon-pink)/0.2)] bg-[hsl(var(--neon-pink)/0.04)] overflow-hidden cursor-pointer transition-all duration-300 hover:border-[hsl(var(--neon-pink)/0.5)] hover:shadow-[0_0_30px_hsl(var(--neon-pink)/0.1)] min-h-32">
-                  <div className="transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-2">
-                    <div className="w-10 h-10 rounded-xl bg-[hsl(var(--neon-pink)/0.15)] flex items-center justify-center mb-3">
-                      {(() => { const Icon = knowledgeIcons[i]; return <Icon size={18} className="text-[hsl(var(--neon-pink))]" />; })()}
+                <TiltCard className="h-full">
+                  <div className="group relative p-6 rounded-2xl border border-[hsl(var(--neon-pink)/0.2)] bg-[hsl(var(--neon-pink)/0.04)] overflow-hidden cursor-pointer transition-all duration-300 hover:border-[hsl(var(--neon-pink)/0.5)] hover:shadow-[0_0_30px_hsl(var(--neon-pink)/0.1)] min-h-32 h-full">
+                    <div className="transition-all duration-300 group-hover:opacity-0 group-hover:-translate-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-[hsl(var(--neon-pink)/0.15)] flex items-center justify-center mb-3">
+                        {(() => { const Icon = knowledgeIcons[i]; return <Icon size={18} className="text-[hsl(var(--neon-pink))]" />; })()}
+                      </div>
+                      <h3 className="text-base font-semibold text-white">{card.title}</h3>
+                      <p className="text-xs text-white/30 mt-1">Hover to learn →</p>
                     </div>
-                    <h3 className="text-base font-semibold text-white">{card.title}</h3>
-                    <p className="text-xs text-white/30 mt-1">Hover to learn →</p>
+                    <div className="absolute inset-0 p-6 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      <h3 className="text-sm font-semibold text-[hsl(var(--neon-pink))] mb-3">{card.title}</h3>
+                      <p className="text-sm text-white/70 leading-relaxed">{card.explanation}</p>
+                    </div>
                   </div>
-                  <div className="absolute inset-0 p-6 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                    <h3 className="text-sm font-semibold text-[hsl(var(--neon-pink))] mb-3">{card.title}</h3>
-                    <p className="text-sm text-white/70 leading-relaxed">{card.explanation}</p>
-                  </div>
-                </div>
+                </TiltCard>
               </FadeUp>
             ))}
           </div>
@@ -839,7 +896,10 @@ export default function HomePage() {
       </section>
 
       {/* CREATOR DASHBOARD PREVIEW */}
-      <section id="courses" className="relative py-32 overflow-hidden">
+      <section id="courses" className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-5rem] top-12 w-64 h-64 md:w-96 md:h-96 opacity-50">
+          <Wireframe3D shape="cube" color="96, 165, 250" accent="34, 211, 238" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[hsl(var(--neon-blue)/0.05)] rounded-full blur-3xl" />
         </div>
@@ -938,7 +998,10 @@ export default function HomePage() {
       </section>
 
       {/* RESOURCES */}
-      <section id="resources" className="relative py-20 overflow-hidden">
+      <section id="resources" className="relative z-10 py-20 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-5rem] top-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 opacity-45">
+          <Wireframe3D shape="icosahedron" color="34, 211, 238" accent="236, 72, 153" speed={1.3} className="w-full h-full" />
+        </div>
         <div className="max-w-7xl mx-auto px-6">
           <FadeUp className="text-center mb-12">
             <span className="text-xs font-medium text-[hsl(var(--neon-cyan))] uppercase tracking-widest">Resources</span>
@@ -988,7 +1051,10 @@ export default function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="relative py-32 overflow-hidden">
+      <section id="contact" className="relative z-10 py-32 overflow-hidden">
+        <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-x-0 bottom-0 h-[50%] opacity-60">
+          <WaveGrid3D color="236, 72, 153" accent="168, 85, 247" className="w-full h-full" />
+        </div>
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[hsl(var(--neon-purple)/0.08)] rounded-full blur-3xl" />
         </div>
