@@ -80,11 +80,11 @@ export default function ExplorePage() {
         <meta property="og:description" content={explore.hero.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/explore`} />
-        <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+        <meta property="og:image" content={`${SITE_URL}/profile.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Explore AI Topics — AI Simplified" />
         <meta name="twitter:description" content={explore.hero.description} />
-        <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+        <meta name="twitter:image" content={`${SITE_URL}/profile.jpg`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 

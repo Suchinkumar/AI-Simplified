@@ -4,7 +4,7 @@ import { useLocation } from 'react-router';
 
 import { buildHomepageSameAsJsonLdDocument } from '@/lib/organization-json-ld';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
-import { siteMeta } from '@/lib/site-meta';
+import { siteMeta, siteProfileImageUrl } from '@/lib/site-meta';
 
 /**
  * Injects baseline Organization JSON-LD on the homepage, with sameAs from
@@ -19,9 +19,12 @@ export default function HomepageSameAsJsonLd(): ReactElement | null {
     return null;
   }
 
+  const profileImage = siteProfileImageUrl(siteUrl);
   const jsonLd: Record<string, unknown> = buildHomepageSameAsJsonLdDocument({
     siteUrl,
     organizationName: siteMeta.name.trim() || new globalThis.URL(siteUrl).hostname,
+    logo: profileImage,
+    image: profileImage,
   });
 
   return (

@@ -46,7 +46,9 @@ export default function AboutPage() {
         <meta property="og:title" content="About Succhu — AI Simplified" />
         <meta property="og:description" content="Meet Succhu, the creator of AI Simplified. Making AI accessible to everyone." />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
       </Helmet>
 
       {/* Hero */}

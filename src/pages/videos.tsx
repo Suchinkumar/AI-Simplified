@@ -187,7 +187,9 @@ export default function VideosPage() {
         <meta property="og:title" content="Videos — AI Simplified" />
         <meta property="og:description" content="Watch AI Simplified videos on YouTube. Learn AI tools, prompt engineering, and more." />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:image" content="https://aisimplified.ai/profile.jpg" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content="https://aisimplified.ai/profile.jpg" />
       </Helmet>
 
       {/* Hero — channel banner + profile */}
