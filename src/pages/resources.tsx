@@ -1,10 +1,216 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { motion } from 'motion/react';
-import { Sparkles, ExternalLink, Wrench, CheckCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Sparkles, ExternalLink, Wrench, CheckCircle, Send, X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { resources } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
+
+type SuggestStatus = 'idle' | 'sending' | 'success' | 'error';
+
+function SuggestResourceModal({ onClose }: { onClose: () => void }) {
+  const [status, setStatus] = useState<SuggestStatus>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // Category options from content (skip the "all" filter entry).
+  const categories = resources.categories.filter((c) => c.value !== 'all');
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return;
+
+    const toolName = String(data.get('toolName') ?? '').trim();
+    const url = String(data.get('url') ?? '').trim();
+    const category = String(data.get('category') ?? '');
+    const note = String(data.get('note') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+
+    if (!toolName) {
+      setStatus('error');
+      setErrorMsg('Please enter the tool or resource name.');
+      return;
+    }
+    if (url && !/^https?:\/\/.+/i.test(url)) {
+      setStatus('error');
+      setErrorMsg('Link must start with http:// or https://');
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    setStatus('sending');
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/resources/suggest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ toolName, url, category, note, email }),
+      });
+      const json = (await res.json()) as { success: boolean; error?: string };
+      if (json.success) {
+        setStatus('success');
+        form.reset();
+      } else {
+        throw new Error(json.error || 'Could not send your suggestion.');
+      }
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong.');
+    }
+  }
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          transition={{ type: 'spring', damping: 24, stiffness: 300 }}
+          className="relative w-full max-w-lg rounded-2xl border border-[hsl(var(--neon-cyan)/0.25)] bg-[hsl(var(--surface-card-dark))] p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
+        >
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+          >
+            <X size={20} />
+          </button>
+
+          {status === 'success' ? (
+            <div className="text-center py-8">
+              <div className="mx-auto w-16 h-16 rounded-full bg-[hsl(var(--success)/0.12)] border border-[hsl(var(--success)/0.3)] flex items-center justify-center mb-5">
+                <CheckCircle2 size={30} className="text-[hsl(var(--success))]" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+                Thanks for the suggestion!
+              </h3>
+              <p className="text-white/55 text-sm mb-6">
+                I review every submission and add the best ones to the toolkit.
+              </p>
+              <button
+                onClick={onClose}
+                className="px-6 py-2.5 rounded-xl bg-[hsl(var(--neon-cyan))] text-[hsl(var(--surface-midnight))] font-semibold text-sm hover:opacity-90 transition-opacity"
+              >
+                Done
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-2 mb-1">
+                <Sparkles size={16} className="text-[hsl(var(--neon-cyan))]" />
+                <span className="text-xs font-semibold uppercase tracking-widest text-[hsl(var(--neon-cyan))]">
+                  Suggest a Resource
+                </span>
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-5" style={{ fontFamily: 'var(--font-heading)' }}>
+                Know a tool that belongs here?
+              </h3>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Honeypot */}
+                <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+                <div>
+                  <label className="block text-sm text-white/70 mb-1.5" htmlFor="sr-name">
+                    Tool / resource name <span className="text-[hsl(var(--neon-pink))]">*</span>
+                  </label>
+                  <input
+                    id="sr-name"
+                    name="toolName"
+                    required
+                    maxLength={255}
+                    placeholder="e.g. Claude, Midjourney…"
+                    className="w-full px-4 py-3 rounded-xl bg-[hsl(var(--surface-midnight))] border border-[hsl(var(--border))] text-white placeholder-white/30 focus:outline-none focus:border-[hsl(var(--neon-cyan)/0.6)] focus:ring-1 focus:ring-[hsl(var(--neon-cyan)/0.3)] transition-all text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-white/70 mb-1.5" htmlFor="sr-url">Link</label>
+                  <input
+                    id="sr-url"
+                    name="url"
+                    type="url"
+                    placeholder="https://…"
+                    className="w-full px-4 py-3 rounded-xl bg-[hsl(var(--surface-midnight))] border border-[hsl(var(--border))] text-white placeholder-white/30 focus:outline-none focus:border-[hsl(var(--neon-cyan)/0.6)] focus:ring-1 focus:ring-[hsl(var(--neon-cyan)/0.3)] transition-all text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-white/70 mb-1.5" htmlFor="sr-category">Category</label>
+                  <select
+                    id="sr-category"
+                    name="category"
+                    defaultValue=""
+                    className="w-full px-4 py-3 rounded-xl bg-[hsl(var(--surface-midnight))] border border-[hsl(var(--border))] text-white focus:outline-none focus:border-[hsl(var(--neon-cyan)/0.6)] focus:ring-1 focus:ring-[hsl(var(--neon-cyan)/0.3)] transition-all text-sm"
+                  >
+                    <option value="">Not sure / other</option>
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.value}>{c.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm text-white/70 mb-1.5" htmlFor="sr-note">Why is it great?</label>
+                  <textarea
+                    id="sr-note"
+                    name="note"
+                    rows={3}
+                    maxLength={2000}
+                    placeholder="A sentence on what it does and why you love it…"
+                    className="w-full px-4 py-3 rounded-xl bg-[hsl(var(--surface-midnight))] border border-[hsl(var(--border))] text-white placeholder-white/30 focus:outline-none focus:border-[hsl(var(--neon-cyan)/0.6)] focus:ring-1 focus:ring-[hsl(var(--neon-cyan)/0.3)] transition-all text-sm resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-white/70 mb-1.5" htmlFor="sr-email">Your email (optional)</label>
+                  <input
+                    id="sr-email"
+                    name="email"
+                    type="email"
+                    placeholder="so I can say thanks"
+                    className="w-full px-4 py-3 rounded-xl bg-[hsl(var(--surface-midnight))] border border-[hsl(var(--border))] text-white placeholder-white/30 focus:outline-none focus:border-[hsl(var(--neon-cyan)/0.6)] focus:ring-1 focus:ring-[hsl(var(--neon-cyan)/0.3)] transition-all text-sm"
+                  />
+                </div>
+
+                {status === 'error' && (
+                  <div className="flex items-start gap-2 text-sm text-[hsl(var(--neon-pink))] bg-[hsl(var(--neon-pink)/0.08)] border border-[hsl(var(--neon-pink)/0.2)] rounded-lg px-3 py-2.5">
+                    <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[hsl(var(--neon-cyan))] text-[hsl(var(--surface-midnight))] font-semibold text-sm hover:opacity-90 hover:shadow-[0_0_24px_hsl(var(--neon-cyan)/0.4)] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {status === 'sending' ? (
+                    <><Loader2 size={16} className="animate-spin" /> Sending…</>
+                  ) : (
+                    <>Send Suggestion <Send size={15} /></>
+                  )}
+                </button>
+              </form>
+            </>
+          )}
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
 
 const BADGE_STYLES: Record<string, string> = {
   Essential: 'text-[hsl(var(--neon-purple))] bg-[hsl(var(--neon-purple)/0.12)] border-[hsl(var(--neon-purple)/0.3)]',
@@ -16,6 +222,7 @@ export default function ResourcesPage() {
   const siteUrl = useJsonLdSiteUrl();
   const ogImage = siteOgImageUrl(siteUrl);
   const [activeCategory, setActiveCategory] = useState('all');
+  const [suggestOpen, setSuggestOpen] = useState(false);
 
   const isVisible = (category: string) =>
     activeCategory === 'all' || category === activeCategory;
@@ -228,21 +435,22 @@ export default function ResourcesPage() {
                   {resources.cta.description}
                 </p>
 
-                <a
-                  href={resources.cta.buttonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setSuggestOpen(true)}
                   className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[hsl(var(--neon-cyan))] text-[hsl(var(--surface-midnight))] font-semibold text-sm hover:opacity-90 hover:shadow-[0_0_24px_hsl(var(--neon-cyan)/0.4)] transition-all duration-200"
                 >
                   {resources.cta.buttonLabel}
-                  <ExternalLink size={15} />
-                </a>
+                  <Send size={15} />
+                </button>
               </div>
             </motion.div>
           </div>
         </section>
 
       </main>
+
+      {suggestOpen && <SuggestResourceModal onClose={() => setSuggestOpen(false)} />}
     </>
   );
 }

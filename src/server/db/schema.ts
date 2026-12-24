@@ -61,3 +61,14 @@ export const contactSubmission = pgTable('contact_submission', {
   message: text('message').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
 });
+
+/** "Suggest a Resource" submissions from the Resources page. */
+export const resourceSuggestion = pgTable('resource_suggestion', {
+  id: varchar('id', { length: 36 }).primaryKey(),
+  toolName: varchar('tool_name', { length: 255 }).notNull(),
+  url: text('url'),
+  category: varchar('category', { length: 100 }),
+  note: text('note'),
+  email: varchar('email', { length: 255 }),
+  createdAt: timestamp('created_at').defaultNow(),
+});

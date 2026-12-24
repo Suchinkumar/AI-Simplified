@@ -7,6 +7,7 @@ import {
   MessageSquare, Wand2, BarChart3, Users, Lock
 } from 'lucide-react';
 import { home } from 'virtual:content';
+import NeuralGlobe from '@/components/NeuralGlobe';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
@@ -178,41 +179,19 @@ function TiltCard({ children, className = '' }: { children: React.ReactNode; cla
 
 function AIOrb() {
   return (
-    <div className="relative w-72 h-72 md:w-96 md:h-96 flex items-center justify-center">
+    <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[26rem] md:h-[26rem] flex items-center justify-center">
+      {/* Decorative orbit rings (CSS, cheap on all devices) */}
       {[1, 2, 3].map((i) => (
         <motion.div
           key={i}
-          className="absolute rounded-full border border-[hsl(var(--neon-purple)/0.2)]"
-          style={{ width: `${100 + i * 60}px`, height: `${100 + i * 60}px` }}
-          animate={{ rotate: 360, scale: [1, 1.02, 1] }}
-          transition={{ duration: 8 + i * 3, repeat: Infinity, ease: 'linear' }}
+          className="absolute rounded-full border border-[hsl(var(--neon-purple)/0.15)]"
+          style={{ width: `${55 + i * 22}%`, height: `${55 + i * 22}%` }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 18 + i * 6, repeat: Infinity, ease: 'linear' }}
         />
       ))}
-      <motion.div
-        className="relative w-40 h-40 md:w-52 md:h-52 rounded-full"
-        animate={{ scale: [1, 1.04, 1] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          background: 'var(--orb-core)',
-          boxShadow: '0 0 60px hsl(var(--neon-purple) / 0.5), 0 0 120px hsl(var(--neon-purple) / 0.2), inset 0 0 40px hsl(var(--neon-cyan) / 0.2)',
-        }}
-      >
-        <div className="absolute top-6 left-8 w-12 h-8 rounded-full bg-white/20 blur-sm" />
-      </motion.div>
-      {[
-        { top: '10%', left: '15%', delay: 0 },
-        { top: '20%', right: '10%', delay: 1 },
-        { bottom: '15%', left: '8%', delay: 2 },
-        { bottom: '20%', right: '15%', delay: 0.5 },
-      ].map((pos, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-2 h-2 rounded-full bg-[hsl(var(--neon-purple))]"
-          style={{ ...pos, boxShadow: '0 0 8px hsl(var(--neon-purple))' }}
-          animate={{ y: [-6, 6, -6] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: pos.delay }}
-        />
-      ))}
+      {/* Real 3D projected neural globe */}
+      <NeuralGlobe className="absolute inset-0 w-full h-full" />
     </div>
   );
 }
