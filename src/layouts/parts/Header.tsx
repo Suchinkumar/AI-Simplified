@@ -77,7 +77,7 @@ export default function Header() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
           <img
-            src="/airo-assets/images/logo/horizontal/dark"
+            src="/assets/uploads/airo-logo-shimmer-horizontal.svg"
             alt="AI Simplified"
             className="h-auto max-h-9 md:max-h-11 w-auto max-w-[180px] object-contain"
           />
