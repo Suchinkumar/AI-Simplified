@@ -25,6 +25,8 @@ interface P3 {
 const PURPLE = '168, 85, 247'; // hsl(271 91% 65%) ~ rgb
 const CYAN = '34, 211, 238';
 
+const ORBIT_LABELS = ['ChatGPT', 'Claude', 'Gemini', 'n8n', 'Midjourney', 'Cursor', 'Perplexity', 'Sora'];
+
 function fibonacciSphere(count: number, radius: number): P3[] {
   const pts: P3[] = [];
   const golden = Math.PI * (3 - Math.sqrt(5));
@@ -69,6 +71,8 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
     let targetX = 0.35;
     const pointer = { active: false, px: 0, py: 0 };
 
+    let orbit = 0;
+
     // Drag-to-spin with inertia.
     let dragging = false;
     let lastPX = 0;
@@ -85,7 +89,7 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      radius = Math.min(width, height) * 0.38;
+      radius = Math.min(width, height) * 0.3;
       // Fewer points on small screens for smooth mobile frame rates.
       const count = width < 420 ? 90 : width < 768 ? 130 : 180;
       points = fibonacciSphere(count, radius);
@@ -188,6 +192,47 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
 
       ctx.clearRect(0, 0, width, height);
 
+      // Orbiting AI-tool labels on a tilted ring around the globe.
+      orbit += reduceMotion ? 0.0008 : 0.0032 + Math.abs(velY) * 0.5;
+      const ringR = radius * 1.3;
+      const ringTilt = 0.42;
+      const labels = ORBIT_LABELS.map((text, i) => {
+        const a = orbit + (i / ORBIT_LABELS.length) * Math.PI * 2;
+        const x = Math.cos(a) * ringR;
+        const z0 = Math.sin(a) * ringR;
+        const y = -z0 * Math.sin(ringTilt);
+        const z = z0 * Math.cos(ringTilt);
+        const s = focal / (focal + z);
+        return { text, sx: cx + x * s, sy: cy + y * s, z, s };
+      });
+      const drawLabels = (far: boolean) => {
+        for (const l of labels) {
+          if (far !== l.z > 0) continue;
+          const nearT = 1 - (l.z / ringR + 1) / 2; // 1 near .. 0 far
+          const fontSize = Math.round((width < 420 ? 9 : 11) * l.s + nearT * 2);
+          ctx.font = `600 ${fontSize}px ui-sans-serif, system-ui, sans-serif`;
+          const tw = ctx.measureText(l.text).width;
+          const padX = 7;
+          const h = fontSize + 8;
+          const x = l.sx - tw / 2 - padX;
+          const y = l.sy - h / 2;
+          const alpha = 0.25 + nearT * 0.75;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, tw + padX * 2, h, h / 2);
+          else ctx.rect(x, y, tw + padX * 2, h);
+          ctx.fillStyle = `rgba(14, 16, 38, ${(0.55 + nearT * 0.3).toFixed(3)})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(${nearT > 0.5 ? CYAN : PURPLE}, ${(alpha * 0.8).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(l.text, l.sx, l.sy + 0.5);
+        }
+      };
+      drawLabels(true);
+
       // Project all points once.
       const proj = points.map((p) => {
         // Rotate around Y then X.
@@ -265,6 +310,8 @@ export default function NeuralGlobe({ className = '' }: { className?: string }) 
       ctx.beginPath();
       ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
       ctx.fill();
+
+      drawLabels(false);
     };
 
     draw();
