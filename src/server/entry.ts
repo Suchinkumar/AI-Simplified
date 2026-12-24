@@ -24,6 +24,7 @@ import { loadIndexNowKey } from "./indexnow-key";
 import { isSystemHost } from "./seo-host";
 import { llmsTxtHandler } from "./llms-txt";
 import { sitemapHandler } from "./sitemap";
+import { createMediaAssetsMiddleware } from "../../export-plugins/media-assets-plugin";
 
 export interface SsrRenderResult {
 	html: string;
@@ -364,6 +365,9 @@ if (import.meta.env.PROD) {
 	const indexNowKey = loadIndexNowKey(__dirname);
 
 	registerAdSenseTextRoutes(app, adSenseRuntimeConfig);
+
+	// Logo, portrait and thumbnail URLs (/airo-assets/...) are resolved from airo-media.json.
+	app.use(createMediaAssetsMiddleware(() => clientDir));
 
 	if (indexNowKey !== null) {
 		app.get(`/${indexNowKey}.txt`, (_req, res) => {
