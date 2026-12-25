@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import CopyButton from '@/components/CopyButton';
 import FadeUp from '@/components/FadeUp';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
 import PipelineChain from '@/components/guides/PipelineChain';
 import Helix3D from '@/components/three-d/Helix3D';
 import TiltCard from '@/components/three-d/TiltCard';
@@ -118,6 +119,7 @@ function Hero() {
       <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-0">
         <div className="absolute top-10 left-1/4 w-[520px] h-[360px] bg-[hsl(var(--neon-purple)/0.09)] rounded-full blur-3xl" />
         <div className="absolute top-40 right-1/4 w-[380px] h-[280px] bg-[hsl(var(--neon-cyan)/0.06)] rounded-full blur-3xl" />
+        <FloatingShapes3D className="absolute inset-0 w-full h-full" count={9} />
       </div>
       <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-6rem] top-20 w-72 h-72 md:w-[28rem] md:h-[28rem] opacity-50">
         <Wireframe3D shape="knot" color="168, 85, 247" accent="34, 211, 238" speed={0.9} className="w-full h-full" />
@@ -763,7 +765,7 @@ export default function ClaudeVideoStudioPage() {
       <ReadingProgress />
       <SideNav />
 
-      <main className="relative min-h-screen bg-[hsl(var(--surface-midnight))] overflow-x-hidden">
+      <main className="relative min-h-screen overflow-x-hidden">
         <Hero />
         <Workflow />
         <Skills />

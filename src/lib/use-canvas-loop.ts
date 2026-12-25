@@ -54,9 +54,9 @@ export function useCanvasLoop(
     };
 
     const applySize = () => {
-      const rect = canvas.getBoundingClientRect();
-      env.width = Math.max(1, rect.width);
-      env.height = Math.max(1, rect.height);
+      // Layout size, not getBoundingClientRect: entrance animations scale/tilt ancestors.
+      env.width = Math.max(1, canvas.clientWidth);
+      env.height = Math.max(1, canvas.clientHeight);
       canvas.width = Math.round(env.width * env.dpr);
       canvas.height = Math.round(env.height * env.dpr);
       ctx.setTransform(env.dpr, 0, 0, env.dpr, 0, 0);

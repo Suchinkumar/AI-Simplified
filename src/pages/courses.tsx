@@ -9,6 +9,11 @@ import { courses } from 'virtual:content';
 import RazorpayModal from '@/components/RazorpayModal';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import Helix3D from '@/components/three-d/Helix3D';
+import SpinShape3D from '@/components/three-d/SpinShape3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import WaveGrid3D from '@/components/three-d/WaveGrid3D';
 
 // Price labels shown on cards (matches server-side COURSE_PRICES)
 const COURSE_PRICE_LABELS: Record<string, string> = {
@@ -80,13 +85,14 @@ export default function CoursesPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 
-      <main className="min-h-screen bg-[hsl(var(--surface-midnight))] overflow-x-hidden">
+      <main className="min-h-screen overflow-x-hidden">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-20 px-6">
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[hsl(var(--neon-purple)/0.07)] rounded-full blur-3xl" />
             <div className="absolute top-20 right-1/4 w-[400px] h-[300px] bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
+            <FloatingShapes3D className="absolute inset-0 w-full h-full" />
           </div>
 
           <div className="relative max-w-4xl mx-auto text-center">
@@ -129,7 +135,7 @@ export default function CoursesPage() {
               {courses.stats.map((stat, i) => {
                 const Icon = STAT_ICONS[i] ?? Sparkles;
                 return (
-                  <div key={stat.id} className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))]">
+                  <div key={stat.id} className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-[hsl(var(--surface-card-dark)/0.8)] backdrop-blur-sm border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.45)] hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_hsl(var(--neon-purple)/0.5)] transition-all duration-300">
                     <Icon size={18} className="text-[hsl(var(--neon-purple))]" />
                     <div className="text-left">
                       <div className="text-lg font-bold text-white" style={{ fontFamily: 'var(--font-heading)' }}>{stat.value}</div>
@@ -143,7 +149,13 @@ export default function CoursesPage() {
         </section>
 
         {/* ── Course Grid ───────────────────────────────────────────────────── */}
-        <section className="px-6 pb-24">
+        <section className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-3rem] top-1/3 w-40 h-[28rem] opacity-40 hidden md:block">
+            <Helix3D color="168, 85, 247" accent="34, 211, 238" className="w-full h-full" />
+          </div>
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-3rem] bottom-10 w-40 h-[24rem] opacity-30 hidden md:block">
+            <Helix3D color="236, 72, 153" accent="96, 165, 250" className="w-full h-full" />
+          </div>
           <div className="max-w-7xl mx-auto">
 
             {/* Featured course — full width */}
@@ -197,6 +209,8 @@ export default function CoursesPage() {
                       </div>
                     </div>
 
+                    <SpinShape3D shape="cube" color="168, 85, 247" accent="34, 211, 238" className="hidden lg:block w-56 h-56 flex-shrink-0" />
+
                     {/* CTA */}
                     <div className="flex-shrink-0 flex flex-col items-start gap-3">
                       <button
@@ -220,13 +234,14 @@ export default function CoursesPage() {
               {courses.courses.map((course, i) => {
                 if (course.featured) return null;
                 return (
+                  <TiltCard key={course.id} className="h-full">
                   <motion.div
-                    key={course.id}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 40, rotateX: 20 }}
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: (i % 3) * 0.07 }}
-                    className="group relative flex flex-col p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.4)] transition-all duration-300 overflow-hidden"
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
+                    style={{ transformPerspective: 900 }}
+                    className="group relative flex flex-col h-full p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.4)] hover:shadow-[0_0_40px_hsl(var(--neon-purple)/0.15)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
                   >
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-br from-[hsl(var(--neon-purple)/0.04)] to-transparent rounded-2xl" />
 
@@ -278,6 +293,7 @@ export default function CoursesPage() {
                       </div>
                     </div>
                   </motion.div>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -285,7 +301,10 @@ export default function CoursesPage() {
         </section>
 
         {/* ── Waitlist ──────────────────────────────────────────────────────── */}
-        <section id="waitlist" className="px-6 pb-24">
+        <section id="waitlist" className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-x-0 bottom-0 h-[80%] opacity-55">
+            <WaveGrid3D color="168, 85, 247" accent="236, 72, 153" className="w-full h-full" />
+          </div>
           <div className="max-w-2xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 32 }}

@@ -8,8 +8,6 @@ import {
 } from 'lucide-react';
 import { home } from 'virtual:content';
 import NeuralGlobe from '@/components/NeuralGlobe';
-import ParticleField3D from '@/components/ParticleField3D';
-import CursorSpotlight from '@/components/three-d/CursorSpotlight';
 import Helix3D from '@/components/three-d/Helix3D';
 import WaveGrid3D from '@/components/three-d/WaveGrid3D';
 import Wireframe3D from '@/components/three-d/Wireframe3D';
@@ -332,9 +330,6 @@ export default function HomePage() {
         <CustomCursor />
       </div>
 
-      {/* Site-wide interactive 3D particle field (reacts to pointer + scroll) */}
-      <ParticleField3D className="fixed inset-0 z-0 opacity-70" />
-      <CursorSpotlight />
 
       {/* HERO */}
       <section id="home" className="relative z-10 min-h-screen flex items-center overflow-hidden">
