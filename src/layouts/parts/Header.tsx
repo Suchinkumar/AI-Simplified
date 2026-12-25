@@ -39,6 +39,10 @@ const navLinks = [
   { label: 'Contact', href: '/contact', type: 'route' },
 ];
 
+function isActivePath(pathname: string, href: string) {
+  return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+}
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,6 +50,7 @@ export default function Header() {
   const { session, isPending } = useSession();
   const navigate = useNavigate();
   const location = useLocation();
+  const isActive = (href: string) => isActivePath(location.pathname, href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -90,12 +95,12 @@ export default function Header() {
               key={link.label}
               to={link.href}
               className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 group ${
-                location.pathname === link.href ? 'text-white' : 'text-white/70 hover:text-white'
+                isActive(link.href) ? 'text-white' : 'text-white/70 hover:text-white'
               }`}
             >
               {link.label}
               <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-px bg-gradient-to-r from-[hsl(var(--neon-purple))] to-[hsl(var(--neon-cyan))] transition-all duration-300 ease-out ${
-                location.pathname === link.href ? 'w-4/5' : 'w-0 group-hover:w-4/5'
+                isActive(link.href) ? 'w-4/5' : 'w-0 group-hover:w-4/5'
               }`} />
             </Link>
           ))}
@@ -179,7 +184,7 @@ export default function Header() {
                 key={link.label}
                 to={link.href}
                 className={`block w-full text-left px-4 py-3 text-sm font-medium hover:bg-[hsl(var(--neon-purple)/0.1)] rounded-xl transition-colors duration-200 ${
-                  location.pathname === link.href ? 'text-white' : 'text-white/70 hover:text-white'
+                  isActive(link.href) ? 'text-white' : 'text-white/70 hover:text-white'
                 }`}
               >
                 {link.label}

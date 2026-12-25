@@ -3,6 +3,7 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ExternalLink, Wrench, CheckCircle, Send, X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { resources } from 'virtual:content';
+import FeaturedGuideCard from '@/components/guides/FeaturedGuideCard';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
@@ -301,6 +302,22 @@ export default function ResourcesPage() {
             >
               {resources.hero.description}
             </motion.p>
+          </div>
+        </section>
+
+        {/* Guides */}
+        <section aria-labelledby="guides-heading" className="px-6 pb-16">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-end justify-between mb-5">
+              <h2 id="guides-heading" className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Guides</h2>
+            </div>
+            <FeaturedGuideCard />
+          </div>
+        </section>
+
+        <section className="px-6 pb-4">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Tools</h2>
           </div>
         </section>
 

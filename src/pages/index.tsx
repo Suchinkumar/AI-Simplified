@@ -13,6 +13,9 @@ import CursorSpotlight from '@/components/three-d/CursorSpotlight';
 import Helix3D from '@/components/three-d/Helix3D';
 import WaveGrid3D from '@/components/three-d/WaveGrid3D';
 import Wireframe3D from '@/components/three-d/Wireframe3D';
+import FadeUp from '@/components/FadeUp';
+import FeaturedGuideCard from '@/components/guides/FeaturedGuideCard';
+import TiltCard from '@/components/three-d/TiltCard';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
@@ -151,48 +154,6 @@ function NeuralBackground() {
   );
 }
 
-function TiltCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0, gx: 50, gy: 50, active: false });
-
-  const onPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === 'touch') return;
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setTilt({ x: (py - 0.5) * 14, y: -(px - 0.5) * 14, gx: px * 100, gy: py * 100, active: true });
-  }, []);
-
-  const onPointerLeave = useCallback(() => setTilt({ x: 0, y: 0, gx: 50, gy: 50, active: false }), []);
-
-  return (
-    <div
-      ref={ref}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      style={{
-        transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${tilt.active ? 1.025 : 1})`,
-        transition: tilt.active ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
-        transformStyle: 'preserve-3d',
-      }}
-      className={`relative ${className}`}
-    >
-      {children}
-      {/* Light glare that follows the cursor across the card surface */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
-        style={{
-          opacity: tilt.active ? 1 : 0,
-          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.12), transparent 55%)`,
-        }}
-      />
-    </div>
-  );
-}
-
 function AIOrb() {
   return (
     <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[26rem] md:h-[26rem] flex items-center justify-center">
@@ -209,22 +170,6 @@ function AIOrb() {
       {/* Real 3D projected neural globe */}
       <NeuralGlobe className="absolute inset-0 w-full h-full" />
     </div>
-  );
-}
-
-function FadeUp({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
-  // 3D flip-in: content swings up from a tilted plane as it enters the viewport.
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, rotateX: 22, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
-      style={{ transformPerspective: 1000, transformOrigin: '50% 100%' }}
-      className={className}
-    >
-      {children}
-    </motion.div>
   );
 }
 
@@ -1047,6 +992,7 @@ export default function HomePage() {
               </FadeUp>
             ))}
           </div>
+          <FeaturedGuideCard className="mt-10" />
         </div>
       </section>
 
