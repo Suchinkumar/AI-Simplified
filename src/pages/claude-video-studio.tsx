@@ -32,6 +32,15 @@ const SECTIONS = [
   { id: 'tips', label: 'Good to know' },
 ];
 
+/** Smooth-scroll same-page section links (the site doesn't set global smooth scrolling, so route changes stay instant). */
+function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.history.replaceState(window.history.state, '', `#${id}`);
+}
+
 const gradientText = (from: string, to: string): React.CSSProperties => ({
   background: `linear-gradient(135deg, hsl(var(${from})), hsl(var(${to})))`,
   WebkitBackgroundClip: 'text',
@@ -85,7 +94,7 @@ function SideNav() {
       {SECTIONS.map((s) => {
         const on = active === s.id;
         return (
-          <a key={s.id} href={`#${s.id}`} className="group flex items-center justify-end gap-3">
+          <a key={s.id} href={`#${s.id}`} onClick={(e) => scrollToSection(e, s.id)} className="group flex items-center justify-end gap-3">
             <span className={`text-xs font-medium transition-all duration-300 ${on ? 'text-white opacity-100 translate-x-0' : 'text-white/40 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'}`}>
               {s.label}
             </span>
@@ -191,6 +200,7 @@ function Hero() {
         >
           <a
             href="#prompts"
+            onClick={(e) => scrollToSection(e, 'prompts')}
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:scale-105 hover:shadow-[0_0_28px_hsl(var(--neon-purple)/0.5)]"
             style={{ background: 'linear-gradient(135deg, hsl(var(--neon-purple)), hsl(var(--neon-blue)))' }}
           >

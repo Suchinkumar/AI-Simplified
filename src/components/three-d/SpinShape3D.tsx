@@ -127,8 +127,10 @@ export default function SpinShape3D({
     setPlayed(true);
   };
 
+  const positioned = /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className);
+
   return (
-    <div className={`relative ${className}`}>
+    <div className={`${positioned ? '' : 'relative '}${className}`}>
       <canvas
         ref={ref}
         aria-label="Interactive 3D shape: drag to spin, tap to explode"
