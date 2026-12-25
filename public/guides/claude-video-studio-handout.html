@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="A setup guide for turning Claude Code into a video editing studio with community skills and free tools.">
+<title>Claude Code editing studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; a "studio rack" of skill cards; copyable command strips; matches the reel's Clay Studio look */
+:root {
+  --bg: #F3EEE6; --paper: #FBF8F3; --ink: #23212B; --muted: #6A6475; --line: #E2D9CC;
+  --violet: #6C4BFF; --violet-soft: #ECE7FF; --coral: #E8502E; --mint: #13916B; --mint-soft: #DDF3EB; --amber: #A86B00; --amber-soft: #FBEFD6;
+  --code-bg: #1F1D26; --code-fg: #F1EEF8;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17151C; --paper: #211E28; --ink: #EFEBF5; --muted: #A59FB2; --line: #34303D;
+  --violet: #9C86FF; --violet-soft: #2B2546; --coral: #FF7A59; --mint: #4CD3A6; --mint-soft: #193229; --amber: #F2B544; --amber-soft: #332712;
+  --code-bg: #0F0E13; --code-fg: #F1EEF8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17151C; --paper: #211E28; --ink: #EFEBF5; --muted: #A59FB2; --line: #34303D;
+  --violet: #9C86FF; --violet-soft: #2B2546; --coral: #FF7A59; --mint: #4CD3A6; --mint-soft: #193229; --amber: #F2B544; --amber-soft: #332712;
+  --code-bg: #0F0E13; --code-fg: #F1EEF8; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--f-body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 3rem; }
+a { color: var(--violet); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.05; font-weight: 800; }
+h2 { font-size: 1.55rem; font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 600 .74rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--violet); }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* hero */
+.hero { display: flex; flex-direction: column; gap: 1rem; }
+.chain { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font: 600 .8rem/1 var(--f-mono); }
+.chain span { padding: .45rem .7rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.chain i { font-style: normal; color: var(--muted); }
+.chain .claude { background: var(--violet); color: #fff; border-color: var(--violet); }
+
+/* steps */
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
+ol.steps li::before { content: counter(s); font: 700 .9rem/2.2rem var(--f-mono); text-align: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--violet-soft); color: var(--violet); }
+ol.steps li > div { min-width: 0; padding-top: .2rem; }
+
+/* skill rack */
+.rack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.skill { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.skill header { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.skill .name { font: 600 1rem/1.2 var(--f-mono); }
+.skill .repo { font: 500 .8rem/1.3 var(--f-mono); word-break: break-all; }
+.skill p { font-size: .95rem; }
+.tag { font: 600 .68rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: .35rem .5rem; border-radius: 6px; white-space: nowrap; }
+.tag.ok { background: var(--mint-soft); color: var(--mint); }
+.tag.part { background: var(--amber-soft); color: var(--amber); }
+
+/* commands */
+.cmd { display: flex; align-items: stretch; border-radius: 10px; overflow: hidden; background: var(--code-bg); color: var(--code-fg); min-width: 0; }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; padding: .7rem .85rem; font: 500 .82rem/1.5 var(--f-mono); white-space: pre; }
+.cmd button, .copy { border: 0; cursor: pointer; font: 600 .75rem/1 var(--f-mono); letter-spacing: .04em; }
+.cmd button { background: #3A3547; color: var(--code-fg); padding: 0 .9rem; }
+.cmd button:hover { background: #4A4458; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: .65rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .72rem/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+.free { color: var(--mint); font-weight: 600; }
+.paid { color: var(--coral); font-weight: 600; }
+
+/* folder tree + prompt */
+pre.tree { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; font: 500 .85rem/1.65 var(--f-mono); }
+pre.tree b { color: var(--violet); font-weight: 600; }
+.prompt { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .8rem; }
+.prompt blockquote { margin: 0; font: 500 .92rem/1.6 var(--f-mono); white-space: pre-wrap; }
+.copy { align-self: flex-start; background: var(--violet); color: #fff; padding: .6rem .9rem; border-radius: 8px; }
+.copy:hover { filter: brightness(1.08); }
+.note { background: var(--amber-soft); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
+.note ul, .plain { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+footer { border-top: 1px solid var(--line); padding-top: 1.4rem; display: flex; flex-direction: column; gap: .4rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">You commented "CLAUDE" · here's the setup</span>
+    <h1>My Claude Code editing studio</h1>
+    <p class="lede">Claude Code isn't a video editor on its own. It becomes one when you give it skills, made by different developers, and free tools that do the actual rendering. Claude plans and writes the code. The tools make the pixels and the sound.</p>
+    <div class="chain" aria-label="How the pieces connect">
+      <span>Your script + references</span><i>→</i><span class="claude">Claude Code</span><i>→</i><span>skills</span><i>→</i><span>FFmpeg · Chromium · Three.js</span><i>→</i><span>MP4</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">The workflow</span>
+    <h2>How a reel gets made</h2>
+    <ol class="steps">
+      <li><div><h3>Drop your inputs into folders</h3><p class="muted">Script, reference videos, raw footage and assets each get their own folder.</p></div></li>
+      <li><div><h3>Tell Claude what you want</h3><p class="muted">Plain English: the format, the length, the style, what to avoid.</p></div></li>
+      <li><div><h3>Claude plans the scenes</h3><p class="muted">It splits the script into timed beats and decides what happens on screen in each one.</p></div></li>
+      <li><div><h3>Claude writes the animation code</h3><p class="muted">The 3D scenes in my reel are Three.js code that Claude wrote for each beat.</p></div></li>
+      <li><div><h3>The tools render it</h3><p class="muted">A headless browser renders every frame, FFmpeg encodes the MP4, and Python mixes the sound.</p></div></li>
+      <li><div><h3>Claude checks the frames, then you review</h3><p class="muted">It renders test stills first and fixes overlapping or clipped text. You watch the result and say "fix it" until it's right.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="eyebrow">The skills and repos</span>
+    <h2>What I plugged into Claude</h2>
+    <p class="muted">Each card says what the skill does and whether it's fully working in my setup today.</p>
+    <div class="rack">
+      <article class="skill">
+        <header><span class="name">lemo-opuscar</span><span class="tag ok">Working</span></header>
+        <a class="repo" href="https://github.com/lemomo-ai/lemo-opuscar">github.com/lemomo-ai/lemo-opuscar</a>
+        <p>A library of about 99 film styles, from watercolor and ukiyo-e to satellite maps. It's also the render engine: scenes written as code are captured frame by frame and turned into video.</p>
+        <div class="cmd"><code>git clone https://github.com/lemomo-ai/lemo-opuscar.git</code><button type="button" data-copy>Copy</button></div>
+        <p class="muted" style="font-size:.85rem">Then run the setup script described in the repo's README.</p>
+      </article>
+      <article class="skill">
+        <header><span class="name">earshot</span><span class="tag ok">Working</span></header>
+        <a class="repo" href="https://github.com/Leonxlnx/earshot">github.com/Leonxlnx/earshot</a>
+        <p>Makes sound effects from text, offline. Type "coin drop" and you get a coin-drop sound. The catalogue has 900+ sounds across UI, foley and game effects.</p>
+        <div class="cmd"><code>npx skills add Leonxlnx/earshot</code><button type="button" data-copy>Copy</button></div>
+        <div class="cmd"><code>pip install "earshot @ git+https://github.com/Leonxlnx/earshot"</code><button type="button" data-copy>Copy</button></div>
+      </article>
+      <article class="skill">
+        <header><span class="name">video-editing-skill</span><span class="tag part">Needs one install</span></header>
+        <span class="repo muted">community skill (MIT)</span>
+        <p>Talking-head editing: finds silences, removes "um"s and retakes, adds punch-ins and writes captions. FFmpeg does the cutting.</p>
+        <p class="muted" style="font-size:.85rem">For free local transcription it needs faster-whisper, which I'm adding next.</p>
+        <div class="cmd"><code>pip install faster-whisper</code><button type="button" data-copy>Copy</button></div>
+      </article>
+      <article class="skill">
+        <header><span class="name">anatomy</span><span class="tag ok">Working</span></header>
+        <a class="repo" href="https://github.com/wheresryan22/anatomy">github.com/wheresryan22/anatomy</a>
+        <p>Detailed isometric diagrams that explain a technical idea as a physical object. Great for explainer B-roll.</p>
+        <div class="cmd"><code>npx skills add wheresryan22/anatomy -g -a claude-code</code><button type="button" data-copy>Copy</button></div>
+      </article>
+      <article class="skill">
+        <header><span class="name">huashu-design</span><span class="tag ok">Working</span></header>
+        <a class="repo" href="https://github.com/alchaincyf/huashu-design">github.com/alchaincyf/huashu-design</a>
+        <p>HTML prototypes, slides and animations that export to MP4 or GIF. Useful for UI-style motion graphics.</p>
+        <div class="cmd"><code>npx skills add alchaincyf/huashu-design</code><button type="button" data-copy>Copy</button></div>
+      </article>
+      <article class="skill">
+        <header><span class="name">my own workflow</span><span class="tag ok">Working</span></header>
+        <span class="repo muted">built for my channel</span>
+        <p>A master "make video" skill that reads my brief, picks a style, plans the scenes and runs a checklist: no black frames, no clipped text, loudness checked. Plus saved house styles, so a new reel starts from a look I already like.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">The tools underneath</span>
+    <h2>What actually renders the video</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Tool</th><th>Job</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://claude.com/claude-code">Claude Code</a></td><td>Plans, writes the code, runs the tools, checks the output</td><td class="paid">Paid plan</td></tr>
+          <tr><td><a href="https://ffmpeg.org">FFmpeg</a></td><td>Cuts, encodes and muxes video and audio</td><td class="free">Free</td></tr>
+          <tr><td><a href="https://threejs.org">Three.js</a></td><td>The 3D scenes</td><td class="free">Free</td></tr>
+          <tr><td><a href="https://playwright.dev">Playwright</a> (Chromium)</td><td>Renders every frame in a headless browser</td><td class="free">Free</td></tr>
+          <tr><td><a href="https://github.com/openai/whisper">Whisper</a> / <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a></td><td>Turns speech into timed text for captions and cuts</td><td class="free">Free, runs locally</td></tr>
+          <tr><td>Python (numpy, scipy)</td><td>Mixes the sound effects</td><td class="free">Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">So the only paid piece in my setup is Claude itself. Voiceover tools like ElevenLabs are paid too, but I haven't added one yet.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Folder layout</span>
+    <h2>Set up your project like this</h2>
+    <pre class="tree"><b>video/</b>
+├── <b>Reference/</b>        reels whose style or structure you like
+├── <b>Raw Footage/</b>      your recordings
+├── <b>Assets/</b>           logos you're allowed to use, images, music
+├── <b>Style_Templates/</b>  looks you've saved and want to reuse
+├── <b>my_reel/</b>          one folder per video
+│   ├── script.txt
+│   ├── beats.js       timed scenes (Claude writes this)
+│   ├── world.js       3D animation code (Claude writes this)
+│   └── out/           test stills and the final MP4
+└── <b>Export/</b>           finished videos</pre>
+  </section>
+
+  <section>
+    <span class="eyebrow">Starter prompt</span>
+    <h2>Paste this into Claude Code</h2>
+    <div class="prompt">
+      <blockquote id="starter">Look at the skills and tools installed in this folder first.
+Then turn script.txt into a 9:16 reel, about 50 seconds, 1080×1920.
+Every scene should be a 3D animation that shows what the line is saying.
+No captions. Sound effects only when something happens on screen.
+Match the pacing of the videos in Reference/.
+Before the full render, show me test frames and fix any text that overlaps or gets cut off.</blockquote>
+      <button type="button" class="copy" data-copy-target="starter">Copy prompt</button>
+    </div>
+  </section>
+
+  <section class="note">
+    <h3>Good to know before you start</h3>
+    <ul>
+      <li>Claude doesn't edit pixels itself. It writes code and runs the tools; the tools do the processing.</li>
+      <li>Expect a few rounds of "fix it". Each round is a re-render, and long renders take a few minutes.</li>
+      <li>Only install skills from sources you trust, and read what a setup script does before running it.</li>
+      <li>Keep API keys in a <code>.env</code> file and out of screen recordings.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><strong>Made by @AI_Simplified67.</strong> Follow for more AI workflows, explained simply.</p>
+    <p class="muted" style="font-size:.85rem">Skills and repos belong to their creators; links go to their original pages.</p>
+  </footer>
+</div>
+
+<script>
+function flash(btn, text) { const old = btn.textContent; btn.textContent = text; setTimeout(() => { btn.textContent = old; }, 1400); }
+function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+async function copyFrom(el, btn) {
+  try { await navigator.clipboard.writeText(el.textContent); flash(btn, 'Copied'); }
+  catch { selectText(el); flash(btn, 'Press ⌘C'); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyFrom(b.previousElementSibling, b)));
+document.querySelectorAll('[data-copy-target]').forEach(b => b.addEventListener('click', () => copyFrom(document.getElementById(b.dataset.copyTarget), b)));
+</script>
+</html>

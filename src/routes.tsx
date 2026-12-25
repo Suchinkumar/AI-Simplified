@@ -8,6 +8,7 @@ import ExplorePage from './pages/explore';
 import ResourcesPage from './pages/resources';
 import CoursesPage from './pages/courses';
 import ContactPage from './pages/contact';
+import ClaudeVideoStudioPage from './pages/claude-video-studio';
 // Eager import so renderToString doesn't hit a Suspense boundary on 404 routes
 // and abort to client rendering. The prod 404 page is tiny; the dev-tools
 // variant stays lazy because it pulls in dev-only code we don't want in
@@ -42,6 +43,10 @@ export const routes: RouteObject[] = [
     element: <ResourcesPage />,
   },
   {
+    path: '/resources/claude-video-studio',
+    element: <ClaudeVideoStudioPage />,
+  },
+  {
     path: '/courses',
     element: <CoursesPage />,
   },
@@ -57,6 +62,6 @@ export const routes: RouteObject[] = [
 ];
 
 // Types for type-safe navigation
-export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/courses' | '/contact';
+export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/resources/claude-video-studio' | '/courses' | '/contact';
 
 export type Params = Record<string, string | undefined>;

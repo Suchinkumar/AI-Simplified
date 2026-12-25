@@ -6,20 +6,21 @@ import { about } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
+import FadeUp from '@/components/FadeUp';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import OrbitChips3D from '@/components/three-d/OrbitChips3D';
+import SpinShape3D from '@/components/three-d/SpinShape3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import WaveGrid3D from '@/components/three-d/WaveGrid3D';
 
-function FadeUp({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, ease: 'easeOut', delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const orbitItems = [
+  { label: 'ChatGPT', color: '--neon-cyan' },
+  { label: 'Claude', color: '--neon-purple' },
+  { label: 'Prompting', color: '--neon-pink' },
+  { label: 'Midjourney', color: '--neon-blue' },
+  { label: 'Automation', color: '--neon-cyan' },
+  { label: 'AI Video', color: '--neon-pink' },
+];
 
 const socialIcons: Record<string, React.ElementType> = {
   'YouTube': Youtube,
@@ -62,6 +63,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/3 w-[500px] h-[400px] bg-[hsl(var(--neon-purple)/0.07)] rounded-full blur-3xl" />
           <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
+          <FloatingShapes3D className="absolute inset-0 w-full h-full" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -117,8 +119,10 @@ export default function AboutPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
-              className="relative flex justify-center lg:justify-end"
+              className="relative flex justify-center lg:justify-end py-10"
             >
+              <OrbitChips3D items={orbitItems} className="w-72 md:w-80">
+              <TiltCard max={12} className="rounded-3xl">
               <div className="relative w-72 md:w-80">
                 <div
                   className="absolute -inset-4 rounded-3xl blur-2xl opacity-40 pointer-events-none"
@@ -171,6 +175,8 @@ export default function AboutPage() {
                   </div>
                 </div>
               </div>
+              </TiltCard>
+              </OrbitChips3D>
             </motion.div>
           </div>
         </div>
@@ -204,6 +210,7 @@ export default function AboutPage() {
               <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
                 {about.story.heading}
               </h2>
+              <SpinShape3D shape="icosa" color="168, 85, 247" accent="34, 211, 238" className="hidden lg:block w-full h-80 mt-6" />
             </FadeUp>
             <div className="space-y-6">
               <FadeUp delay={0.1}><p className="text-white/60 leading-relaxed text-lg">{about.story.p1}</p></FadeUp>
@@ -227,7 +234,8 @@ export default function AboutPage() {
               const colors = ['var(--neon-purple)', 'var(--neon-cyan)', 'var(--neon-pink)'];
               const c = colors[i];
               return (
-                <FadeUp key={card.id} delay={i * 0.1}>
+                <FadeUp key={card.id} delay={i * 0.1} className="h-full">
+                  <TiltCard className="h-full">
                   <div
                     className="p-7 rounded-2xl border h-full"
                     style={{ background: `hsl(${c}/0.05)`, borderColor: `hsl(${c}/0.2)` }}
@@ -241,6 +249,7 @@ export default function AboutPage() {
                     <h3 className="text-lg font-semibold text-white mb-3">{card.title}</h3>
                     <p className="text-sm text-white/50 leading-relaxed">{card.desc}</p>
                   </div>
+                  </TiltCard>
                 </FadeUp>
               );
             })}
@@ -261,12 +270,13 @@ export default function AboutPage() {
               const Icon = socialIcons[link.platform] ?? Youtube;
               const c = socialColors[link.platform] ?? 'var(--neon-purple)';
               return (
-                <FadeUp key={link.id} delay={i * 0.08}>
+                <FadeUp key={link.id} delay={i * 0.08} className="h-full">
+                  <TiltCard className="h-full">
                   <a
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1"
+                    className="group flex flex-col h-full p-6 rounded-2xl border transition-all duration-300"
                     style={{ background: `hsl(${c}/0.05)`, borderColor: `hsl(${c}/0.15)` }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.borderColor = `hsl(${c}/0.5)`;
@@ -293,6 +303,7 @@ export default function AboutPage() {
                       Follow <ArrowRight size={11} />
                     </div>
                   </a>
+                  </TiltCard>
                 </FadeUp>
               );
             })}
@@ -301,8 +312,11 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 border-t border-white/5">
-        <div className="max-w-3xl mx-auto px-6 text-center">
+      <section className="relative py-24 border-t border-white/5 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[70%] pointer-events-none opacity-60">
+          <WaveGrid3D color="168, 85, 247" accent="34, 211, 238" className="w-full h-full" />
+        </div>
+        <div className="relative max-w-3xl mx-auto px-6 text-center">
           <FadeUp>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               {about.cta.heading1}{' '}

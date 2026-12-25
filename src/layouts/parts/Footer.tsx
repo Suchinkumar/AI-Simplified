@@ -8,6 +8,7 @@ const navLinks = [
   { label: 'Explore AI', href: '/explore', route: true },
   { label: 'Videos', href: '/videos', route: true },
   { label: 'Resources', href: '/resources', route: true },
+  { label: 'Claude Video Guide', href: '/resources/claude-video-studio', route: true },
   { label: 'Courses', href: '/courses', route: true },
   { label: 'Contact', href: '/contact', route: true },
 ];

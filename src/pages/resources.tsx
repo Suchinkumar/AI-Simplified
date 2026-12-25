@@ -3,6 +3,11 @@ import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ExternalLink, Wrench, CheckCircle, Send, X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { resources } from 'virtual:content';
+import FeaturedGuideCard from '@/components/guides/FeaturedGuideCard';
+import { fireBurst } from '@/components/three-d/ClickBurst3D';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import WaveGrid3D from '@/components/three-d/WaveGrid3D';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 
@@ -53,6 +58,8 @@ function SuggestResourceModal({ onClose }: { onClose: () => void }) {
       });
       const json = (await res.json()) as { success: boolean; error?: string };
       if (json.success) {
+        const r = form.getBoundingClientRect();
+        fireBurst({ x: r.left + r.width / 2, y: Math.max(80, r.top + r.height / 3), big: true });
         setStatus('success');
         form.reset();
       } else {
@@ -259,13 +266,14 @@ export default function ResourcesPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 
-      <main className="min-h-screen bg-[hsl(var(--surface-midnight))] overflow-x-hidden">
+      <main className="min-h-screen overflow-x-hidden">
 
         {/* Hero */}
         <section className="relative pt-32 pb-16 px-6">
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div className="absolute top-0 left-1/3 w-[500px] h-[350px] bg-[hsl(var(--neon-purple)/0.07)] rounded-full blur-3xl" />
             <div className="absolute top-24 right-1/4 w-[350px] h-[250px] bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
+            <FloatingShapes3D className="absolute inset-0 w-full h-full" />
           </div>
 
           <div className="relative max-w-4xl mx-auto text-center">
@@ -301,6 +309,22 @@ export default function ResourcesPage() {
             >
               {resources.hero.description}
             </motion.p>
+          </div>
+        </section>
+
+        {/* Guides */}
+        <section aria-labelledby="guides-heading" className="px-6 pb-16">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-end justify-between mb-5">
+              <h2 id="guides-heading" className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Guides</h2>
+            </div>
+            <FeaturedGuideCard />
+          </div>
+        </section>
+
+        <section className="px-6 pb-4">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Tools</h2>
           </div>
         </section>
 
@@ -343,17 +367,17 @@ export default function ResourcesPage() {
               {resources.resources.map((resource, i) => {
                 const visible = isVisible(resource.category);
                 return (
+                  <TiltCard key={resource.id} className={`h-full ${visible ? '' : 'hidden'}`}>
                   <motion.a
-                    key={resource.id}
                     href={resource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 40, rotateX: 20 }}
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: (i % 3) * 0.06 }}
-                    whileHover={{ y: -3 }}
-                    className={`group relative flex flex-col p-5 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.45)] transition-all duration-300 overflow-hidden ${visible ? '' : 'hidden'}`}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
+                    style={{ transformPerspective: 900 }}
+                    className="group relative flex flex-col h-full p-5 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.45)] hover:shadow-[0_0_40px_hsl(var(--neon-purple)/0.15)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
                   >
                     {/* Hover glow */}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-br from-[hsl(var(--neon-purple)/0.04)] to-transparent rounded-2xl" />
@@ -399,6 +423,7 @@ export default function ResourcesPage() {
                       <span>{new URL(resource.url).hostname.replace('www.', '')}</span>
                     </div>
                   </motion.a>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -406,7 +431,10 @@ export default function ResourcesPage() {
         </section>
 
         {/* CTA */}
-        <section className="px-6 pb-24">
+        <section className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-x-0 bottom-0 h-[85%] opacity-55">
+            <WaveGrid3D color="34, 211, 238" accent="168, 85, 247" className="w-full h-full" />
+          </div>
           <div className="max-w-2xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 32 }}

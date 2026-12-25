@@ -5,6 +5,9 @@ import { signIn, signUp, useSession } from '@/lib/auth/auth-client';
 import { motion, AnimatePresence } from 'motion/react';
 import { Eye, EyeOff, Mail, Lock, User, ArrowRight, ChevronLeft } from 'lucide-react';
 import { login } from 'virtual:content';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import SpinShape3D from '@/components/three-d/SpinShape3D';
+import Wireframe3D from '@/components/three-d/Wireframe3D';
 
 function isInIframe(): boolean {
   try { return window.self !== window.top; } catch { return true; }
@@ -137,9 +140,14 @@ export default function LoginPage() {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[hsl(var(--surface-midnight))]">
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Particle canvas */}
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+        <FloatingShapes3D className="absolute inset-0 w-full h-full" />
+        <SpinShape3D shape="icosa" color="168, 85, 247" accent="34, 211, 238" className="hidden xl:block absolute left-[5%] top-1/2 -translate-y-1/2 w-80 h-80 z-10" />
+        <div aria-hidden="true" className="hidden xl:block absolute right-[5%] top-1/2 -translate-y-1/2 w-80 h-80 pointer-events-none opacity-70">
+          <Wireframe3D shape="knot" color="34, 211, 238" accent="236, 72, 153" className="w-full h-full" />
+        </div>
 
         {/* Ambient glows */}
         <div className="absolute top-0 left-1/3 w-[500px] h-[500px] rounded-full blur-[140px] pointer-events-none bg-primary/[0.07]" />

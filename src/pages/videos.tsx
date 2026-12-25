@@ -1,11 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
-import { motion } from 'motion/react';
 import { Youtube, Play, Eye, ThumbsUp, Clock, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
 import { videos as content } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
 import { useYouTubeChannel, formatSubscribers } from '@/lib/use-youtube-channel';
+import FadeUp from '@/components/FadeUp';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import VideoCarousel3D from '@/components/three-d/VideoCarousel3D';
 
 interface YTVideo {
   id: string;
@@ -46,29 +49,16 @@ function timeAgo(dateStr: string): string {
   return `${Math.floor(days / 365)}y ago`;
 }
 
-function FadeUp({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, ease: 'easeOut', delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 function VideoCard({ video, index }: { video: YTVideo; index: number }) {
   const url = `https://www.youtube.com/watch?v=${video.id}`;
   return (
-    <FadeUp delay={index * 0.06}>
+    <FadeUp delay={(index % 3) * 0.08} className="h-full">
+      <TiltCard max={10} className="h-full">
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex flex-col rounded-2xl overflow-hidden border border-white/5 hover:border-[hsl(var(--neon-purple)/0.4)] bg-[hsl(var(--surface-card-dark))] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_40px_hsl(var(--neon-purple)/0.15)]"
+        className="group flex flex-col h-full rounded-2xl overflow-hidden border border-white/5 hover:border-[hsl(var(--neon-purple)/0.4)] bg-[hsl(var(--surface-card-dark))] transition-all duration-300 hover:shadow-[0_8px_40px_hsl(var(--neon-purple)/0.15)]"
       >
         {/* Thumbnail */}
         <div className="relative aspect-video overflow-hidden bg-black/40">
@@ -126,6 +116,7 @@ function VideoCard({ video, index }: { video: YTVideo; index: number }) {
           </div>
         </div>
       </a>
+      </TiltCard>
     </FadeUp>
   );
 }
@@ -183,6 +174,10 @@ export default function VideosPage() {
     return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
   });
 
+  const latest = [...videoList]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+    .slice(0, 10);
+
   return (
     <>
       <Helmet>
@@ -216,6 +211,9 @@ export default function VideosPage() {
             <div className="w-full h-full bg-gradient-to-r from-[hsl(var(--neon-purple)/0.3)] via-[hsl(var(--neon-blue)/0.2)] to-[hsl(var(--neon-cyan)/0.3)]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--surface-midnight))] via-[hsl(var(--surface-midnight)/0.3)] to-transparent pointer-events-none" />
+          <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+            <FloatingShapes3D className="w-full h-full" count={9} />
+          </div>
         </div>
 
         {/* Channel identity card */}
@@ -223,17 +221,18 @@ export default function VideosPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5 -mt-12 pb-8 border-b border-white/5">
             {/* Avatar */}
             <div className="relative flex-shrink-0">
+              <span aria-hidden="true" className="absolute -inset-1.5 rounded-full animate-spin [animation-duration:5s] opacity-90 blur-[1px]" style={{ background: 'conic-gradient(from 0deg, hsl(var(--neon-purple)), hsl(var(--neon-cyan)), hsl(var(--neon-pink)), hsl(var(--neon-purple)))' }} />
               {channel?.avatar ? (
                 <img
                   src={channel.avatar}
                   alt="Succhu — AI Simplified"
-                  className="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-[hsl(var(--surface-midnight))] shadow-[0_0_30px_hsl(var(--neon-purple)/0.4)]"
+                  className="relative w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-[hsl(var(--surface-midnight))] shadow-[0_0_30px_hsl(var(--neon-purple)/0.4)]"
                   width={112}
                   height={112}
                   loading="eager"
                 />
               ) : (
-                <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-[hsl(var(--neon-purple)/0.2)] border-4 border-[hsl(var(--surface-midnight))] flex items-center justify-center">
+                <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-full bg-[hsl(var(--surface-card-dark))] border-4 border-[hsl(var(--surface-midnight))] flex items-center justify-center">
                   <Youtube size={36} className="text-[hsl(var(--neon-purple))]" />
                 </div>
               )}
@@ -328,6 +327,21 @@ export default function VideosPage() {
             <h3 className="text-lg font-semibold text-white mb-2">{content.empty.heading}</h3>
             <p className="text-white/40 text-sm">{content.empty.description}</p>
           </div>
+        )}
+
+        {!loading && sorted.length >= 4 && (
+          <FadeUp className="mb-16">
+            <div className="text-center mb-6">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[hsl(var(--neon-cyan))]">Latest uploads</span>
+              <h2 className="text-2xl md:text-4xl font-bold text-white mt-2">
+                Spin through{' '}
+                <span style={{ background: 'linear-gradient(135deg, hsl(var(--neon-purple)), hsl(var(--neon-cyan)))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                  the reel
+                </span>
+              </h2>
+            </div>
+            <VideoCarousel3D videos={latest} />
+          </FadeUp>
         )}
 
         {!loading && sorted.length > 0 && (

@@ -3,6 +3,7 @@ import { type ReactElement } from 'react';
 import { ScrollRestoration } from 'react-router';
 
 import HomepageSameAsJsonLd from '@/components/HomepageSameAsJsonLd';
+import SiteFX from '@/components/three-d/SiteFX';
 import Footer from '@/layouts/parts/Footer';
 import Header from '@/layouts/parts/Header';
 import Website from '@/layouts/Website';
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   const ogImage = siteOgImageUrl(siteUrl);
 
   return (
-    <Website>
+    <Website className="relative isolate">
       <Helmet>
         <title>{siteMeta.name}</title>
         <meta name="description" content={siteMeta.summary} />
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </Helmet>
       <HomepageSameAsJsonLd />
       <ScrollRestoration />
+      <SiteFX />
       <Header />
       {children}
       <Footer />

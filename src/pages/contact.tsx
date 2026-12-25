@@ -5,6 +5,11 @@ import { MessageSquare, Youtube, Instagram, Send, CheckCircle, Sparkles } from '
 import { contact } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
+import { fireBurst } from '@/components/three-d/ClickBurst3D';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import SpinShape3D from '@/components/three-d/SpinShape3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import Wireframe3D from '@/components/three-d/Wireframe3D';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -77,6 +82,8 @@ export default function ContactPage() {
 
       const json = await res.json() as { success: boolean; error?: string };
       if (json.success) {
+        const r = form.getBoundingClientRect();
+        fireBurst({ x: r.left + r.width / 2, y: Math.min(window.innerHeight * 0.6, Math.max(80, r.top + r.height / 2)), big: true });
         setStatus('success');
         form.reset();
       } else {
@@ -118,13 +125,14 @@ export default function ContactPage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 
-      <main className="min-h-screen bg-[hsl(var(--surface-midnight))] overflow-x-hidden">
+      <main className="min-h-screen overflow-x-hidden">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-16 px-6">
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div className="absolute top-0 left-1/3 w-[500px] h-[350px] bg-[hsl(var(--neon-purple)/0.07)] rounded-full blur-3xl" />
             <div className="absolute top-20 right-1/4 w-[350px] h-[250px] bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
+            <FloatingShapes3D className="absolute inset-0 w-full h-full" />
           </div>
 
           <div className="relative max-w-4xl mx-auto text-center">
@@ -163,25 +171,30 @@ export default function ContactPage() {
         <section className="px-6 pb-16">
           <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {contact.reasons.map((reason, i) => (
+              <TiltCard key={reason.id} className="h-full">
               <motion.div
-                key={reason.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, rotateY: -25 }}
+                whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: i * 0.07 }}
-                className="p-5 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.35)] transition-colors duration-200"
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+                style={{ transformPerspective: 900 }}
+                className="h-full p-5 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.35)] hover:shadow-[0_0_30px_hsl(var(--neon-purple)/0.15)] transition-[border-color,box-shadow] duration-200"
               >
                 <h3 className="text-sm font-semibold text-white mb-1.5" style={{ fontFamily: 'var(--font-heading)' }}>
                   {reason.title}
                 </h3>
                 <p className="text-xs text-white/45 leading-relaxed">{reason.description}</p>
               </motion.div>
+              </TiltCard>
             ))}
           </div>
         </section>
 
         {/* ── Main content: form + sidebar ─────────────────────────────────── */}
-        <section className="px-6 pb-24">
+        <section className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-6rem] top-1/4 w-72 h-72 md:w-96 md:h-96 opacity-35">
+            <Wireframe3D shape="knot" color="168, 85, 247" accent="236, 72, 153" speed={0.8} className="w-full h-full" />
+          </div>
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8">
 
             {/* Form */}
@@ -339,6 +352,20 @@ export default function ContactPage() {
                     </a>
                   ))}
                 </div>
+              </motion.div>
+
+              {/* Playground */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.14 }}
+                className="rounded-2xl border border-[hsl(var(--neon-purple)/0.25)] bg-[hsl(var(--surface-card-dark))] overflow-hidden"
+              >
+                <div className="px-6 pt-5">
+                  <h3 className="text-sm font-semibold text-white" style={{ fontFamily: 'var(--font-heading)' }}>Play while you wait</h3>
+                </div>
+                <SpinShape3D shape="octa" color="236, 72, 153" accent="34, 211, 238" className="w-full h-56" />
               </motion.div>
 
               {/* Response time card */}

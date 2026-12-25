@@ -9,6 +9,10 @@ import {
 import { explore } from 'virtual:content';
 import { useJsonLdSiteUrl } from '@/lib/json-ld-site-url-context';
 import { siteMeta, siteOgImageUrl } from '@/lib/site-meta';
+import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
+import TiltCard from '@/components/three-d/TiltCard';
+import WaveGrid3D from '@/components/three-d/WaveGrid3D';
+import Wireframe3D from '@/components/three-d/Wireframe3D';
 
 type Topic = (typeof explore.topics)[number];
 
@@ -95,7 +99,7 @@ export default function ExplorePage() {
         <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
       </Helmet>
 
-      <main className="min-h-screen bg-[hsl(var(--surface-midnight))] overflow-x-hidden">
+      <main className="min-h-screen overflow-x-hidden">
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-16 px-6">
@@ -103,6 +107,7 @@ export default function ExplorePage() {
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[hsl(var(--neon-purple)/0.07)] rounded-full blur-3xl" />
             <div className="absolute top-20 right-1/4 w-[400px] h-[300px] bg-[hsl(var(--neon-cyan)/0.05)] rounded-full blur-3xl" />
+            <FloatingShapes3D className="absolute inset-0 w-full h-full" />
           </div>
 
           <div className="relative max-w-4xl mx-auto text-center">
@@ -211,7 +216,13 @@ export default function ExplorePage() {
         </section>
 
         {/* ── Topic Cards ───────────────────────────────────────────────────── */}
-        <section className="px-6 pb-24">
+        <section className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none right-[-6rem] top-10 w-72 h-72 md:w-96 md:h-96 opacity-40">
+            <Wireframe3D shape="icosahedron" color="168, 85, 247" accent="34, 211, 238" className="w-full h-full" />
+          </div>
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none left-[-5rem] bottom-20 w-64 h-64 md:w-80 md:h-80 opacity-35">
+            <Wireframe3D shape="torus" color="34, 211, 238" accent="236, 72, 153" speed={0.8} className="w-full h-full" />
+          </div>
           <div className="max-w-7xl mx-auto">
             {visibleCount === 0 && (
               <div className="text-center py-24">
@@ -229,23 +240,23 @@ export default function ExplorePage() {
                 const visible = isVisible(topic.category, topic.title, topic.description);
                 const IconComp = ICON_MAP[topic.icon] ?? Sparkles;
                 return (
+                  <TiltCard key={topic.id} className={`h-full ${visible ? '' : 'hidden'}`}>
                   <motion.button
-                    key={topic.id}
                     type="button"
                     onClick={() => setSelectedTopic(topic)}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 40, rotateX: 20 }}
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: (i % 3) * 0.07 }}
-                    whileHover={{ y: -4 }}
-                    className={`group relative flex flex-col text-left p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.5)] transition-all duration-300 cursor-pointer overflow-hidden ${visible ? '' : 'hidden'}`}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.08 }}
+                    style={{ transformPerspective: 900 }}
+                    className="group relative flex flex-col h-full w-full text-left p-6 rounded-2xl bg-[hsl(var(--surface-card-dark))] border border-[hsl(var(--border))] hover:border-[hsl(var(--neon-purple)/0.5)] hover:shadow-[0_0_40px_hsl(var(--neon-purple)/0.15)] transition-[border-color,box-shadow] duration-300 cursor-pointer overflow-hidden"
                   >
                     {/* Hover glow */}
                     <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-gradient-to-br from-[hsl(var(--neon-purple)/0.05)] to-transparent rounded-2xl" />
 
                     {/* Top row: icon + tag */}
                     <div className="flex items-start justify-between mb-4">
-                      <div className="p-3 rounded-xl bg-[hsl(var(--neon-purple)/0.12)] border border-[hsl(var(--neon-purple)/0.2)] text-[hsl(var(--neon-purple))] group-hover:bg-[hsl(var(--neon-purple)/0.2)] transition-colors duration-200">
+                      <div className="p-3 rounded-xl bg-[hsl(var(--neon-purple)/0.12)] border border-[hsl(var(--neon-purple)/0.2)] text-[hsl(var(--neon-purple))] group-hover:bg-[hsl(var(--neon-purple)/0.2)] group-hover:rotate-[-8deg] group-hover:scale-110 transition-all duration-300">
                         <IconComp size={20} />
                       </div>
                       {topic.tag ? (
@@ -276,6 +287,7 @@ export default function ExplorePage() {
                       </span>
                     </div>
                   </motion.button>
+                  </TiltCard>
                 );
               })}
             </div>
@@ -283,7 +295,10 @@ export default function ExplorePage() {
         </section>
 
         {/* ── Newsletter ────────────────────────────────────────────────────── */}
-        <section className="px-6 pb-24">
+        <section className="relative px-6 pb-24">
+          <div aria-hidden="true" className="absolute -z-10 pointer-events-none inset-x-0 bottom-0 h-[80%] opacity-55">
+            <WaveGrid3D color="168, 85, 247" accent="34, 211, 238" className="w-full h-full" />
+          </div>
           <div className="max-w-2xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 32 }}
