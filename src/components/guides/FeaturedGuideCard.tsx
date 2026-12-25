@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { motion } from 'motion/react';
 import { ArrowRight, Clapperboard, Sparkles } from 'lucide-react';
 import CopyButton from '@/components/CopyButton';
@@ -8,6 +8,7 @@ import Wireframe3D from '@/components/three-d/Wireframe3D';
 import { GUIDE_PATH, guideMeta, prompts, skills } from '@/lib/guides/claude-video-studio';
 
 export default function FeaturedGuideCard({ className = '' }: { className?: string }) {
+  const navigate = useNavigate();
   const chips = [`${skills.length} skills`, `${prompts.length} copy-paste prompts`, 'Free tools', 'Folder layout'];
 
   return (
@@ -20,7 +21,14 @@ export default function FeaturedGuideCard({ className = '' }: { className?: stri
       className={className}
     >
       <TiltCard max={5}>
-        <div className="group relative rounded-3xl p-[1.5px] shimmer-border shadow-[0_30px_90px_-30px_hsl(var(--neon-purple)/0.55)]">
+        <div
+          onClick={(e) => {
+            // The whole card opens the guide; its own links and buttons keep their behaviour.
+            if ((e.target as HTMLElement).closest('a, button')) return;
+            navigate(GUIDE_PATH);
+          }}
+          className="group relative rounded-3xl p-[1.5px] shimmer-border shadow-[0_30px_90px_-30px_hsl(var(--neon-purple)/0.55)] cursor-pointer"
+        >
           <div className="relative rounded-[calc(1.5rem-1.5px)] bg-[hsl(var(--surface-card-dark))] overflow-hidden">
             <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
               <div className="absolute -top-16 left-10 w-80 h-48 bg-[hsl(var(--neon-purple)/0.14)] rounded-full blur-3xl" />
