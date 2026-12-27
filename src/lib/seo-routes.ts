@@ -38,6 +38,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: "/explore", changefreq: "monthly", priority: 0.8 },
   { path: "/resources", changefreq: "monthly", priority: 0.8 },
   { path: "/resources/claude-video-studio", changefreq: "monthly", priority: 0.7 },
+  { path: "/ai-se-paise", changefreq: "monthly", priority: 0.7 },
   { path: "/courses", changefreq: "monthly", priority: 0.8 },
   { path: "/contact", changefreq: "monthly", priority: 0.8 },
 ];

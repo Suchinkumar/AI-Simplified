@@ -58,7 +58,7 @@ export default function Helix3D({
           }
         }
 
-        const nearOf = (z: number) => 1 - (z / radius + 1) / 2;
+        const nearOf = (z: number) => Math.min(1, Math.max(0, 1 - (z / radius + 1) / 2));
 
         // Rungs.
         for (let i = 0; i < STEPS; i += 2) {
