@@ -8,21 +8,44 @@ export const INSTAGRAM_URL = 'https://instagram.com/aisimplifiedworld';
 export const AI_SE_PAISE_SHOVEL_PATH = '/ai-se-paise/shovel';
 export const AI_SE_PAISE_SHOVEL_SHORT_PATH = '/shovel';
 
-/** Every AI se Paise episode page, newest first. */
-export const episodes = [
+export interface Episode {
+  path: string;
+  episode: string;
+  emoji: string;
+  title: string;
+  /** Card headline: plain lead followed by a gold accent. */
+  headline: { lead: string; accent: string };
+  blurb: string;
+  items: { emoji: string; num: string; short: string }[];
+}
+
+/** Every AI se Paise episode page, newest first. Add new episodes to the top. */
+export const episodes: Episode[] = [
   {
     path: AI_SE_PAISE_SHOVEL_PATH,
     episode: 'Episode 5',
     emoji: '⛏️',
     title: 'Sona mat khodo. Shovel becho.',
+    headline: { lead: 'Sona mat khodo.', accent: 'Shovel becho.' },
     blurb: 'Clips, thumbnails aur AI product ads — creators ko unka “shovel” becho.',
+    items: [
+      { emoji: '✂️', num: '01', short: 'Clips' },
+      { emoji: '🖼️', num: '02', short: 'Thumbnails' },
+      { emoji: '📣', num: '03', short: 'Product ads' },
+    ],
   },
   {
     path: AI_SE_PAISE_PATH,
     episode: 'Episode 2',
     emoji: '💸',
     title: 'Na audience. Na paise. Na coding.',
+    headline: { lead: 'Na audience. Na paise. Na coding.', accent: 'Phir bhi kamai.' },
     blurb: 'AI ko train karo, AI dubbing aur AI affiliate — teen real tarike.',
+    items: [
+      { emoji: '🧠', num: '01', short: 'AI ko train karo' },
+      { emoji: '🎙️', num: '02', short: 'AI dubbing' },
+      { emoji: '🔗', num: '03', short: 'AI affiliate' },
+    ],
   },
 ];
 
