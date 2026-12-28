@@ -7,7 +7,7 @@ import type { Episode } from '@/lib/guides/ai-se-paise';
 const GOLD = 'linear-gradient(135deg, #FFE27A 0%, #F5B800 45%, #FF9D00 100%)';
 
 /** Resources card for one AI se Paise episode. */
-export default function AiSePaiseCard({ episode, latest = false, className = '' }: { episode: Episode; latest?: boolean; className?: string }) {
+export default function AiSePaiseCard({ episode, className = '' }: { episode: Episode; className?: string }) {
   const navigate = useNavigate();
 
   return (
@@ -34,7 +34,7 @@ export default function AiSePaiseCard({ episode, latest = false, className = '' 
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-black" style={{ background: GOLD }}>
                   <IndianRupee size={11} /> AI se Paise
                 </span>
-                {latest && (
+                {episode.isNew && (
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white" style={{ background: 'linear-gradient(135deg, hsl(var(--neon-pink)), hsl(var(--neon-purple)))' }}>
                     Naya
                   </span>

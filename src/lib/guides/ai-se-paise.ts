@@ -8,6 +8,10 @@ export const INSTAGRAM_URL = 'https://instagram.com/aisimplifiedworld';
 export const AI_SE_PAISE_SHOVEL_PATH = '/ai-se-paise/shovel';
 export const AI_SE_PAISE_SHOVEL_SHORT_PATH = '/shovel';
 
+export const AI_SE_PAISE_DUKAAN_PATH = '/ai-se-paise/dukaan';
+/** Short link for replying to "DUKAAN" comments; redirects to AI_SE_PAISE_DUKAAN_PATH. */
+export const AI_SE_PAISE_DUKAAN_SHORT_PATH = '/dukaan';
+
 export interface Episode {
   path: string;
   episode: string;
@@ -17,6 +21,8 @@ export interface Episode {
   headline: { lead: string; accent: string };
   blurb: string;
   items: { emoji: string; num: string; short: string }[];
+  /** Shows the "Naya" badge on the Resources card. */
+  isNew?: boolean;
 }
 
 /** Every AI se Paise episode page, newest first. Add new episodes to the top. */
@@ -33,6 +39,20 @@ export const episodes: Episode[] = [
       { emoji: '🖼️', num: '02', short: 'Thumbnails' },
       { emoji: '📣', num: '03', short: 'Product ads' },
     ],
+  },
+  {
+    path: AI_SE_PAISE_DUKAAN_PATH,
+    episode: 'Episode 3',
+    emoji: '🏪',
+    title: '500 meter mein paisa pada hai.',
+    headline: { lead: '500 meter mein', accent: 'paisa pada hai.' },
+    blurb: 'AI product photos, website aur WhatsApp bot — apne aas-paas ki dukaanon ko becho.',
+    items: [
+      { emoji: '📸', num: '01', short: 'Product photos' },
+      { emoji: '🌐', num: '02', short: 'Website' },
+      { emoji: '💬', num: '03', short: 'WhatsApp bot' },
+    ],
+    isNew: true,
   },
   {
     path: AI_SE_PAISE_PATH,
@@ -209,6 +229,51 @@ export const pickerOptions: { emoji: string; label: string; method: MethodId }[]
   { emoji: '🎬', label: 'Videos aur languages', method: 'm2' },
   { emoji: '📱', label: 'Reels aur pins banana', method: 'm3' },
 ];
+
+/** A service chapter (01/02/03) on an episode page. */
+export type ChapterId = 's1' | 's2' | 's3';
+
+export interface Tool extends Link {
+  does: string;
+}
+
+export interface Chapter {
+  id: ChapterId;
+  num: string;
+  emoji: string;
+  short: string;
+  kicker: string;
+  title: string;
+  /** Text wrapped in **double stars** is highlighted. */
+  lead: string;
+  color: string;
+  steps: string[];
+  rate: { big: string; text: string };
+  tools: Tool[];
+  clients: { text: string; links: Link[] };
+  specs: { k: string; v: string }[];
+  /** Pitch message template; {brackets} are filled in by the reader. */
+  dm: string;
+  learn?: Link[];
+}
+
+export interface ChapterCalc {
+  qty: { label: string; min: number; max: number; step: number; initial: number; format: 'views' | 'count' };
+  rate: { label: string; min: number; max: number; step: number; initial: number } | null;
+  perUnit: (qty: number, rate: number) => number;
+  note: string;
+}
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface LinkGroup {
+  title: string;
+  emoji: string;
+  links: (Link & { internal?: boolean })[];
+}
 
 export interface Video {
   id: string;
