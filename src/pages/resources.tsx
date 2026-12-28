@@ -321,8 +321,8 @@ export default function ResourcesPage() {
               <h2 id="guides-heading" className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Guides</h2>
             </div>
             <FeaturedGuideCard />
-            {episodes.map((e, i) => (
-              <AiSePaiseCard key={e.path} episode={e} latest={i === 0} className="mt-5" />
+            {episodes.map((e) => (
+              <AiSePaiseCard key={e.path} episode={e} className="mt-5" />
             ))}
           </div>
         </section>

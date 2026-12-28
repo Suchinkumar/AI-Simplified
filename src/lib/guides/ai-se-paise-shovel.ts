@@ -1,4 +1,4 @@
-import type { Link, Video } from './ai-se-paise';
+import type { Chapter, ChapterCalc, ChapterId, FaqItem, LinkGroup, Video } from './ai-se-paise';
 
 export const shovelMeta = {
   series: 'AI se Paise',
@@ -8,30 +8,8 @@ export const shovelMeta = {
     'Gold rush mein sabse ameer woh bana jisne shovel becha. Aaj ka sona = views. Teen “shovel” — video clipping, thumbnails aur AI product ads — poora process, tools, rates, pitch DM templates aur 30-day plan.',
 };
 
-export type ShovelId = 's1' | 's2' | 's3';
-
-export interface Tool extends Link {
-  does: string;
-}
-
-export interface Shovel {
-  id: ShovelId;
-  num: string;
-  emoji: string;
-  short: string;
-  kicker: string;
-  title: string;
-  /** Text wrapped in **double stars** is highlighted. */
-  lead: string;
-  color: string;
-  steps: string[];
-  rate: { big: string; text: string };
-  tools: Tool[];
-  clients: { text: string; links: Link[] };
-  specs: { k: string; v: string }[];
-  dm: string;
-  learn?: Link[];
-}
+export type ShovelId = ChapterId;
+export type Shovel = Chapter;
 
 export const shovels: Shovel[] = [
   {
@@ -201,12 +179,7 @@ export const shovelWeeks = [
 ];
 
 /** Earnings estimator inputs per shovel. */
-export const calculators: Record<ShovelId, {
-  qty: { label: string; min: number; max: number; step: number; initial: number; format: 'views' | 'count' };
-  rate: { label: string; min: number; max: number; step: number; initial: number } | null;
-  perUnit: (qty: number, rate: number) => number;
-  note: string;
-}> = {
+export const calculators: Record<ShovelId, ChapterCalc> = {
   s1: {
     qty: { label: 'Mahine ke total views', min: 10_000, max: 5_000_000, step: 10_000, initial: 500_000, format: 'views' },
     rate: null,
@@ -227,7 +200,7 @@ export const calculators: Record<ShovelId, {
   },
 };
 
-export const shovelFaq = [
+export const shovelFaq: FaqItem[] = [
   {
     q: 'Laptop zaroori hai?',
     a: 'Shuru phone se ho sakta hai — CapCut aur Canva ke mobile apps hain. Par regular clients aane ke baad laptop se kaam kaafi fast hota hai.',
@@ -254,7 +227,7 @@ export const shovelFaq = [
   },
 ];
 
-export const linkDirectory: { title: string; emoji: string; links: (Link & { internal?: boolean })[] }[] = [
+export const linkDirectory: LinkGroup[] = [
   {
     title: 'Clients dhoondo',
     emoji: '🎯',
@@ -289,6 +262,7 @@ export const linkDirectory: { title: string; emoji: string; links: (Link & { int
     links: [
       { label: 'Claude se video editing (guide)', url: '/resources/claude-video-studio', internal: true },
       { label: 'AI Simplified — YouTube', url: 'https://www.youtube.com/@AI_Simplified67' },
+      { label: 'Episode 3: Dukaan (local business)', url: '/ai-se-paise/dukaan', internal: true },
       { label: 'Episode 2: AI se Paise', url: '/ai-se-paise', internal: true },
     ],
   },
