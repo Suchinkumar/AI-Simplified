@@ -10,6 +10,7 @@ import CoursesPage from './pages/courses';
 import ContactPage from './pages/contact';
 import ClaudeVideoStudioPage from './pages/claude-video-studio';
 import AiSePaisePage from './pages/ai-se-paise';
+import AiSePaiseShovelPage from './pages/ai-se-paise-shovel';
 // Eager import so renderToString doesn't hit a Suspense boundary on 404 routes
 // and abort to client rendering. The prod 404 page is tiny; the dev-tools
 // variant stays lazy because it pulls in dev-only code we don't want in
@@ -57,6 +58,15 @@ export const routes: RouteObject[] = [
     loader: () => redirect('/ai-se-paise', 301),
   },
   {
+    path: '/ai-se-paise/shovel',
+    element: <AiSePaiseShovelPage />,
+  },
+  {
+    // Short link for replying to "SHOVEL" comments on reels.
+    path: '/shovel',
+    loader: () => redirect('/ai-se-paise/shovel', 301),
+  },
+  {
     path: '/courses',
     element: <CoursesPage />,
   },
@@ -72,6 +82,6 @@ export const routes: RouteObject[] = [
 ];
 
 // Types for type-safe navigation
-export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/resources/claude-video-studio' | '/ai-se-paise' | '/courses' | '/contact';
+export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/resources/claude-video-studio' | '/ai-se-paise' | '/ai-se-paise/shovel' | '/courses' | '/contact';
 
 export type Params = Record<string, string | undefined>;

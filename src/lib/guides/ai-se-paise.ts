@@ -5,6 +5,27 @@ export const AI_SE_PAISE_SHORT_PATH = '/money';
 export const YOUTUBE_URL = 'https://www.youtube.com/@AI_Simplified67';
 export const INSTAGRAM_URL = 'https://instagram.com/aisimplifiedworld';
 
+export const AI_SE_PAISE_SHOVEL_PATH = '/ai-se-paise/shovel';
+export const AI_SE_PAISE_SHOVEL_SHORT_PATH = '/shovel';
+
+/** Every AI se Paise episode page, newest first. */
+export const episodes = [
+  {
+    path: AI_SE_PAISE_SHOVEL_PATH,
+    episode: 'Episode 5',
+    emoji: '⛏️',
+    title: 'Sona mat khodo. Shovel becho.',
+    blurb: 'Clips, thumbnails aur AI product ads — creators ko unka “shovel” becho.',
+  },
+  {
+    path: AI_SE_PAISE_PATH,
+    episode: 'Episode 2',
+    emoji: '💸',
+    title: 'Na audience. Na paise. Na coding.',
+    blurb: 'AI ko train karo, AI dubbing aur AI affiliate — teen real tarike.',
+  },
+];
+
 export const aiSePaiseMeta = {
   series: 'AI se Paise',
   episode: 'Episode 2',
@@ -175,8 +196,8 @@ export interface Video {
 
 /** Videos from @AI_Simplified67 on this topic. Shorts render 9:16, long-form 16:9. */
 export const videos: Video[] = [
-  { id: 'T6ENwla42D4', title: 'AI se paise kaise kamaye', tag: 'Part 2 · naya', short: true },
-  { id: 'rZmVGII1GWU', title: 'AI se paise kaise kamaye', tag: 'Part 1', short: true },
+  { id: 'T6ENwla42D4', title: 'AI se paise kaise kamaye', tag: 'AI se Paise', short: true },
+  { id: 'rZmVGII1GWU', title: 'AI se paise kaise kamaye', tag: 'AI se Paise', short: true },
   { id: 'VvQ64XDu-Qw', title: 'Earn money with AI in 2027', tag: 'Reel', short: true },
 ];
 
