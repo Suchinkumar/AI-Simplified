@@ -7,8 +7,8 @@ import { BUILD_GO_LIVE_PATH, buildMeta } from '@/lib/guides/build-with-ai';
 const CYAN = 'linear-gradient(135deg, #A5F3FC 0%, #22D3EE 45%, #3B82F6 100%)';
 
 const ITEMS = [
-  { emoji: '💥', num: '4', short: 'Bugs + fix' },
-  { emoji: '🔒', num: '.env', short: 'Security rules' },
+  { emoji: '🛠️', num: '8', short: 'Build steps' },
+  { emoji: '💥', num: '4', short: 'Bugs + fixes' },
   { emoji: '✅', num: '10', short: 'Go-live checklist' },
 ];
 
@@ -42,25 +42,25 @@ export default function BuildWithAiCard({ className = '' }: { className?: string
                   <Wrench size={11} /> {buildMeta.series}
                 </span>
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white" style={{ background: 'linear-gradient(135deg, hsl(var(--neon-pink)), hsl(var(--neon-purple)))' }}>
-                  Naya
+                  New
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs text-white/45">
-                  <Youtube size={13} /> {buildMeta.reel} · Hinglish
+                  <Youtube size={13} /> {buildMeta.reel} · English
                 </span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3 leading-tight" style={{ fontFamily: 'var(--font-heading)' }}>
-                Bani 10 minute mein.{' '}
-                <span className="text-red-400">Live karte hi 4 tooti.</span>
+                Built with AI, zero code.{' '}
+                <span className="text-cyan-300">Then launched it safely.</span>
               </h3>
               <p className="text-sm md:text-base text-white/55 leading-relaxed mb-6 max-w-xl">
-                Google login, database, contact form aur security — har bug ka fix, <code className="font-mono text-cyan-200">.env</code> ke rules, copy-paste snippets aur go-live checklist.
+                Idea → Airo → Cursor → Supabase → Railway → Razorpay, then every launch bug fixed, the <code className="font-mono text-cyan-200">.env</code> rules, copy-paste snippets and a go-live checklist.
               </p>
               <Link
                 to={BUILD_GO_LIVE_PATH}
                 className="group/cta inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-black text-sm transition-transform hover:scale-105"
                 style={{ background: CYAN }}
               >
-                Checklist kholo
+                Open the guide
                 <ArrowRight size={16} className="transition-transform group-hover/cta:translate-x-1" />
               </Link>
             </div>
