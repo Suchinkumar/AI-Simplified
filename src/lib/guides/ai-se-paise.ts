@@ -23,6 +23,8 @@ export interface Episode {
   items: { emoji: string; num: string; short: string }[];
   /** Shows the "Naya" badge on the Resources card. */
   isNew?: boolean;
+  /** English title and blurb for English-language pages. */
+  en?: { title: string; blurb: string };
 }
 
 /** Every AI se Paise episode page, newest first. Add new episodes to the top. */
@@ -39,6 +41,7 @@ export const episodes: Episode[] = [
       { emoji: '🖼️', num: '02', short: 'Thumbnails' },
       { emoji: '📣', num: '03', short: 'Product ads' },
     ],
+    en: { title: 'Don’t dig for gold. Sell shovels.', blurb: 'Clips, thumbnails and AI product ads — sell creators their “shovels”.' },
   },
   {
     path: AI_SE_PAISE_DUKAAN_PATH,
@@ -52,6 +55,7 @@ export const episodes: Episode[] = [
       { emoji: '🌐', num: '02', short: 'Website' },
       { emoji: '💬', num: '03', short: 'WhatsApp bot' },
     ],
+    en: { title: 'There’s money within 500 metres.', blurb: 'AI product photos, websites and WhatsApp bots — sell them to the shops around you.' },
     isNew: true,
   },
   {
@@ -66,6 +70,7 @@ export const episodes: Episode[] = [
       { emoji: '🎙️', num: '02', short: 'AI dubbing' },
       { emoji: '🔗', num: '03', short: 'AI affiliate' },
     ],
+    en: { title: 'No audience. No money. No coding.', blurb: 'Train AI, AI dubbing and AI affiliate — three real ways to earn.' },
   },
 ];
 

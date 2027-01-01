@@ -87,6 +87,11 @@ export const routes: RouteObject[] = [
     loader: () => redirect('/build-with-ai/go-live', 301),
   },
   {
+    // Short link for replying to "website" comments on Reel 1; lands on the build steps.
+    path: '/website',
+    loader: () => redirect('/build-with-ai/go-live#build', 301),
+  },
+  {
     path: '/courses',
     element: <CoursesPage />,
   },
