@@ -12,6 +12,7 @@ import ClaudeVideoStudioPage from './pages/claude-video-studio';
 import AiSePaisePage from './pages/ai-se-paise';
 import AiSePaiseShovelPage from './pages/ai-se-paise-shovel';
 import AiSePaiseDukaanPage from './pages/ai-se-paise-dukaan';
+import BuildWithAiGoLivePage from './pages/build-with-ai-go-live';
 // Eager import so renderToString doesn't hit a Suspense boundary on 404 routes
 // and abort to client rendering. The prod 404 page is tiny; the dev-tools
 // variant stays lazy because it pulls in dev-only code we don't want in
@@ -77,6 +78,15 @@ export const routes: RouteObject[] = [
     loader: () => redirect('/ai-se-paise/dukaan', 301),
   },
   {
+    path: '/build-with-ai/go-live',
+    element: <BuildWithAiGoLivePage />,
+  },
+  {
+    // Short link for replying to "build" comments on reels.
+    path: '/build',
+    loader: () => redirect('/build-with-ai/go-live', 301),
+  },
+  {
     path: '/courses',
     element: <CoursesPage />,
   },
@@ -92,6 +102,6 @@ export const routes: RouteObject[] = [
 ];
 
 // Types for type-safe navigation
-export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/resources/claude-video-studio' | '/ai-se-paise' | '/ai-se-paise/shovel' | '/ai-se-paise/dukaan' | '/courses' | '/contact';
+export type Path = '/' | '/videos' | '/about' | '/login' | '/explore' | '/resources' | '/resources/claude-video-studio' | '/ai-se-paise' | '/ai-se-paise/shovel' | '/ai-se-paise/dukaan' | '/build-with-ai/go-live' | '/courses' | '/contact';
 
 export type Params = Record<string, string | undefined>;
