@@ -5,6 +5,7 @@ import { Sparkles, ExternalLink, Wrench, CheckCircle, Send, X, CheckCircle2, Loa
 import { resources } from 'virtual:content';
 import FeaturedGuideCard from '@/components/guides/FeaturedGuideCard';
 import AiSePaiseCard from '@/components/guides/AiSePaiseCard';
+import BuildWithAiCard from '@/components/guides/BuildWithAiCard';
 import { episodes } from '@/lib/guides/ai-se-paise';
 import { fireBurst } from '@/components/three-d/ClickBurst3D';
 import FloatingShapes3D from '@/components/three-d/FloatingShapes3D';
@@ -321,6 +322,7 @@ export default function ResourcesPage() {
               <h2 id="guides-heading" className="text-sm font-semibold uppercase tracking-[0.2em] text-white/45">Guides</h2>
             </div>
             <FeaturedGuideCard />
+            <BuildWithAiCard className="mt-5" />
             {episodes.map((e) => (
               <AiSePaiseCard key={e.path} episode={e} className="mt-5" />
             ))}

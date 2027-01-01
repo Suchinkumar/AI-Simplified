@@ -34,21 +34,21 @@ export function SectionHeading({ eyebrow, title, accent, description, gold = fal
   );
 }
 
-export function ReadingProgress() {
+export function ReadingProgress({ accent = '#F5B800' }: { accent?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
   return (
     <motion.div
       aria-hidden="true"
       className="fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left"
-      style={{ scaleX, background: 'linear-gradient(90deg, hsl(var(--neon-purple)), #F5B800, hsl(var(--neon-pink)))' }}
+      style={{ scaleX, background: `linear-gradient(90deg, hsl(var(--neon-purple)), ${accent}, hsl(var(--neon-pink)))` }}
     />
   );
 }
 
 /* ---------------------------------- Videos --------------------------------- */
 
-export function VideoTile({ video, className = '' }: { video: Video; className?: string }) {
+export function VideoTile({ video, className = '', accent = GOLD }: { video: Video; className?: string; accent?: string }) {
   const [playing, setPlaying] = useState(false);
   const thumb = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
   return (
@@ -65,7 +65,7 @@ export function VideoTile({ video, className = '' }: { video: Video; className?:
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 w-full h-full text-left" aria-label={`Play: ${video.title}`}>
           <img src={thumb} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/30" />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-black" style={{ background: GOLD }}>
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-black" style={{ background: accent }}>
             {video.tag}
           </span>
           <span className="absolute inset-0 flex items-center justify-center">
@@ -443,7 +443,7 @@ export function ClosingCta({ heading, text, sharePath, shareTitle, shareText, di
 /* ---------------------------------- Dock ----------------------------------- */
 
 /** Thumb-reach section dock; shows after the hero and hides over the footer. */
-export function Dock({ items }: { items: { id: string; label: string }[] }) {
+export function Dock({ items, accent = GOLD }: { items: { id: string; label: string }[]; accent?: string }) {
   const [show, setShow] = useState(false);
   const [active, setActive] = useState('');
   useEffect(() => {
@@ -490,7 +490,7 @@ export function Dock({ items }: { items: { id: string; label: string }[] }) {
                 className={`relative px-3 sm:px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors ${on ? 'text-black' : 'text-white/65 hover:text-white'}`}
               >
                 {on && (
-                  <motion.span layoutId="asp-dock" className="absolute inset-0 rounded-full" style={{ background: GOLD }} transition={{ type: 'spring', stiffness: 420, damping: 32 }} />
+                  <motion.span layoutId="asp-dock" className="absolute inset-0 rounded-full" style={{ background: accent }} transition={{ type: 'spring', stiffness: 420, damping: 32 }} />
                 )}
                 <span className="relative inline-flex items-center gap-1">
                   {d.id === 'watch' && <Play size={11} fill="currentColor" />}

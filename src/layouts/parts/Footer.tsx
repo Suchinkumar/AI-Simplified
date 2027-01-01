@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { Youtube, Instagram } from 'lucide-react';
 import { Link } from 'react-router';
 import { episodes } from '@/lib/guides/ai-se-paise';
+import { BUILD_GO_LIVE_PATH } from '@/lib/guides/build-with-ai';
 
 const navLinks = [
   { label: 'Home', href: '/', route: true },
@@ -10,6 +11,7 @@ const navLinks = [
   { label: 'Videos', href: '/videos', route: true },
   { label: 'Resources', href: '/resources', route: true },
   { label: 'Claude Video Guide', href: '/resources/claude-video-studio', route: true },
+  { label: 'Build with AI · Go live', href: BUILD_GO_LIVE_PATH, route: true },
   ...episodes.map((e) => ({ label: `AI se Paise · ${e.episode.replace('Episode', 'Ep')}`, href: e.path, route: true })),
   { label: 'Courses', href: '/courses', route: true },
   { label: 'Contact', href: '/contact', route: true },

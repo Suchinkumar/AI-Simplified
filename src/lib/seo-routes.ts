@@ -41,6 +41,7 @@ export const seoRoutes: SeoRoute[] = [
   { path: "/ai-se-paise", changefreq: "monthly", priority: 0.7 },
   { path: "/ai-se-paise/shovel", changefreq: "monthly", priority: 0.7 },
   { path: "/ai-se-paise/dukaan", changefreq: "monthly", priority: 0.7 },
+  { path: "/build-with-ai/go-live", changefreq: "monthly", priority: 0.7 },
   { path: "/courses", changefreq: "monthly", priority: 0.8 },
   { path: "/contact", changefreq: "monthly", priority: 0.8 },
 ];
